@@ -340,6 +340,8 @@
 
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,28px); max-width: 760px; align-items: start; }
   .pair video { display: block; width: 100%; height: auto; background: #000; }
+  .center-vid { display: flex; justify-content: center; }
+  .center-vid video { display: block; width: min(100%, 560px); height: auto; background: #000; }
   .vid { max-width: 420px; }
   .vid video { display: block; width: 100%; height: auto; background: #000; }
 
@@ -471,6 +473,7 @@
 const SHOW_PLACEHOLDERS = false;
 const IMG = "images/ygx/";
 const y = (f) => IMG + f;
+const ys = (f) => "images/yesasyo/" + f;
 const zr = (f) => "images/zero/" + f;
 const ks = (f) => "images/kisecrew/" + f;
 const bk = (f) => "images/billboard-korea/" + f;
@@ -553,6 +556,60 @@ const PROJECTS = [
     ],
   },
   {
+    slug: "yesasyo", title: "YESASYO", category: "Personal Branding", year: "Ongoing", theme: "dark",
+    description: "디자이너 윤소연의 정체성을 하나의 마크로 풀어낸 개인 브랜드. 'Yes as Yo' 슬로건에서 출발해 로고, 컬러, 응용, 모션까지 직접 설계했습니다.",
+    credits: [{ role: "Type", name: "Personal identity" }, { role: "Scope", name: "Logo · Identity · Motion" }],
+    placeholderColor: "#0E0E10",
+    thumb: ys("thumb.jpg"),
+    hero: ys("hero.jpg"),
+    heroMobile: ys("hero-m.jpg"),
+    heroPos: "50% 50%", heroPosMobile: "50% 40%",
+    statement: "나라는 사람의 정체성을 하나의 마크로 풀어냈습니다.",
+    intro: "YESASYO는 디자이너 윤소연의 정체성을 풀어낸 개인 브랜드 프로젝트입니다. 'Yes as Yo' — 무엇이든 긍정하고 즐겁게 받아들이겠다는 태도를 초승달, 눈, 날카로운 꼬리가 겹쳐진 하나의 마크로 만들었습니다. 로고 마크를 기준으로 컬러와 레이아웃, 명함과 아이콘 같은 응용물을 정리하고, 다양한 소재와 모션으로 확장하며 브랜드의 세계관을 쌓아가고 있습니다.",
+    sections: [
+      { layout: "center", title: "Motion",
+        text: "마크가 살아 움직이는 모션입니다.",
+        video: ys("motion.mp4"), poster: ys("logo-01.jpg") },
+      { layout: "sticky", title: "Concept",
+        text: "'Yes as Yo'는 무엇이든 긍정하고 즐겁게 받아들이겠다는 태도를 담은 슬로건입니다. 이 태도를 하나의 얼굴로 만든 것이 로고 마크입니다. 초승달과 눈, 위로 뻗은 뾰족한 날개와 아래로 모이는 실루엣이 겹쳐진 형태로, 보는 각도와 소재에 따라 전혀 다른 표정을 갖도록 설계했습니다.",
+        points: ["Slogan — Yes as Yo", "Mark — Crescent · Eye · Sharp silhouette", "Chrome form → Material extension"],
+        images: [{ src: ys("logo-01.jpg") }, { src: ys("logo-03.jpg") }] },
+      { layout: "grid", title: "Brand Identity",
+        text: "마크를 중심으로 한 아이덴티티 시스템입니다. 마크의 구조를 정리하고, 가로형과 세로형 로고 락업, 블랙·그레이·미스트·골드의 컬러, 그리고 명함과 앱 아이콘 같은 응용까지 한 세트로 설계했습니다. 컬러는 로고의 그레이와 대표 이미지의 눈동자에서 가져왔습니다. 이미지를 누르면 크게 볼 수 있습니다.",
+        points: ["Logo mark & anatomy", "Lockup — Horizontal / Stacked", "Color — Black · Mark Gray · Mist · Eye Gold", "Applications — Namecard · Icon"],
+        blocks: [
+          { type: "full", images: [{ src: ys("brand-01.jpg") }] },
+          { type: "two", images: [{ src: ys("brand-02.jpg") }, { src: ys("brand-03.jpg") }] },
+          { type: "two", images: [{ src: ys("brand-04.jpg") }, { src: ys("brand-05.jpg") }] },
+        ] },
+      { layout: "gallery", title: "Material Study",
+        text: "크롬으로 만든 마크를 돌, 가루, 이미지, 패턴 등 질감이 다른 소재에 새기고 입히며 확장했습니다. 같은 형태가 소재에 따라 단단하게, 부드럽게, 날카롭게 읽히는 과정을 기록한 실험입니다. 이미지를 누르면 크게 볼 수 있습니다.",
+        points: ["Fire & Water", "Stone · Powder", "Twinkle · Pattern"],
+        images: [{ src: ys("logo-02.jpg") }, { src: ys("logo-04.jpg") }, { src: ys("logo-05.jpg") }, { src: ys("logo-06.jpg") }] },
+    ],
+  },
+  {
+    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "dark",
+    description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
+    credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
+    placeholderColor: "#0E1012",
+    thumb: zr("thumb.jpg"),
+    hero: zr("key-wide.jpg"),
+    heroMobile: zr("hero-m.jpg"),
+    heroPos: "50% 50%", heroPosMobile: "50% 50%",
+    band: ["ZERO", "Key Visual", "Poster", "Motion"],
+    statement: "비어 있음에서 시작된 하나의 오브젝트, 크롬 요요.",
+    intro: "ZERO는 가시 달린 크롬 요요를 중심 오브젝트로 한 개인 비주얼 프로젝트입니다. 황량한 들판에 매달린 요요와 인물을 담은 와이드 키 비주얼, 오브젝트를 가까이에서 보여주는 세로 포스터, 그리고 요요가 움직이는 모션까지 하나의 톤으로 이어지도록 구성했습니다.",
+    sections: [
+      { layout: "pair", title: "Poster & Motion",
+        text: "체인과 보석이 박힌 크롬 요요를 클로즈업한 세로 포스터와, 같은 오브젝트가 움직이는 모션입니다. 흐릿한 은빛 배경 위에서 질감과 광택이 가장 먼저 읽히도록 했습니다.",
+        image: zr("poster.jpg"), video: zr("motion.mp4"), poster: zr("poster.jpg") },
+      { layout: "grid", title: "Key Visual",
+        text: "고목과 들판 위에 매달린 요요, 그리고 인물의 옆모습을 한 프레임에 담은 와이드 키 비주얼입니다. 우측 하단의 ZERO 로고 레터링이 프로젝트의 이름을 각인합니다.",
+        blocks: [{ type: "full", images: [{ src: zr("key-wide.jpg") }] }] },
+    ],
+  },
+  {
     slug: "billboard-korea", title: "BILLBOARD KOREA", category: "Editorial Design", year: "2022", theme: "dark",
     description: "빌보드 코리아 7월호(VOL.8) 매거진 디자이너로 참여해 BLANK2Y 커버 스토리를 중심으로 표지, 내지, 포토북, 포토카드, 상세페이지까지 디자인했습니다.",
     credits: [{ role: "Period", name: "2022.05 – 2022.07" }, { role: "Scope", name: "Design 40% / Arrange 80%" }],
@@ -600,7 +657,7 @@ const PROJECTS = [
     description: "아티스트 기획가가 설립한 댄스 스튜디오의 브랜딩과 홍보물을 디자인했습니다. 댄스에 운동 카테고리를 접목한 아이덴티티를 비주얼로 풀어냈습니다.",
     credits: [{ role: "Period", name: "2024.08 – 2025.01" }, { role: "Scope", name: "Editorial Design 100%" }],
     placeholderColor: "#D9D9D6",
-    thumb: ks("thumb.jpg"),
+    thumb: ks("thumb.jpg"), thumbLight: true,
     hero: ks("hero.jpg"),
     heroPos: "50% 55%",
     band: ["KISECREW", "Branding", "Poster", "Instagram", "Dance Studio"],
@@ -625,33 +682,6 @@ const PROJECTS = [
         compare: null,
         images: [{ src: ks("studio-01.jpg") }, { src: ks("studio-02.jpg") }, { src: ks("studio-03.jpg") }] },
     ],
-  },
-  {
-    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "dark",
-    description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
-    credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
-    placeholderColor: "#0E1012",
-    thumb: zr("thumb.jpg"),
-    hero: zr("key-wide.jpg"),
-    heroMobile: zr("hero-m.jpg"),
-    heroPos: "50% 50%", heroPosMobile: "50% 50%",
-    band: ["ZERO", "Key Visual", "Poster", "Motion"],
-    statement: "비어 있음에서 시작된 하나의 오브젝트, 크롬 요요.",
-    intro: "ZERO는 가시 달린 크롬 요요를 중심 오브젝트로 한 개인 비주얼 프로젝트입니다. 황량한 들판에 매달린 요요와 인물을 담은 와이드 키 비주얼, 오브젝트를 가까이에서 보여주는 세로 포스터, 그리고 요요가 움직이는 모션까지 하나의 톤으로 이어지도록 구성했습니다.",
-    sections: [
-      { layout: "grid", title: "Key Visual",
-        text: "고목과 들판 위에 매달린 요요, 그리고 인물의 옆모습을 한 프레임에 담은 와이드 키 비주얼입니다. 우측 하단의 ZERO 로고 레터링이 프로젝트의 이름을 각인합니다.",
-        blocks: [{ type: "full", images: [{ src: zr("key-wide.jpg") }] }] },
-      { layout: "pair", title: "Poster & Motion",
-        text: "체인과 보석이 박힌 크롬 요요를 클로즈업한 세로 포스터와, 같은 오브젝트가 움직이는 모션입니다. 흐릿한 은빛 배경 위에서 질감과 광택이 가장 먼저 읽히도록 했습니다.",
-        image: zr("poster.jpg"), video: zr("motion.mp4"), poster: zr("poster.jpg") },
-    ],
-  },
-  {
-    slug: "yesasyo", title: "YESASYO", category: "Personal Branding", year: "Ongoing",
-    description: "'Yes as Yo' 슬로건을 중심으로, 재밌게 긍정적으로라는 태도를 담은 디자이너의 개인 아카이브.",
-    credits: [],
-    placeholderColor: "#EDE9E1",
   },
 ];
 
@@ -738,6 +768,9 @@ const LAYOUTS = {
   pair(s, i, p) {
     return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="pair"><figure class="fig rv"><img loading="lazy" decoding="async" data-lb src="${s.image}" alt="${esc(p.title + " — poster")}"></figure><div class="rv"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></div></div></section>`;
   },
+  center(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="center-vid rv"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></div></section>`;
+  },
   video(s, i, p) {
     return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="vid rv"><video src="${s.video}" poster="${s.poster}" controls muted loop playsinline preload="metadata"></video></div></section>`;
   },
@@ -792,10 +825,10 @@ function renderHome() {
 
 function renderArchive() {
   document.getElementById("archive-grid").innerHTML = PROJECTS.map((p) => `
-    <a href="#/project/${p.slug}" class="archive-item${p.thumb ? " has-img" : ""}${p.thumb || lumOf(p.placeholderColor) < 0.5 ? " on-dark" : ""}" style="background-color:${p.placeholderColor}">
+    <a href="#/project/${p.slug}" class="archive-item${p.thumb && !p.thumbLight ? " has-img" : ""}${(p.thumb && !p.thumbLight) || lumOf(p.placeholderColor) < 0.5 ? " on-dark" : ""}" style="background-color:${p.placeholderColor}">
       <span class="pt-img" style="${bg(p, "thumb")}"></span>
-      <span class="archive-item-title">${esc(p.title)}</span>
-      <span class="archive-item-category font-helvetica">${esc(p.category)}</span>
+      ${p.thumbLight ? "" : `<span class="archive-item-title">${esc(p.title)}</span>
+      <span class="archive-item-category font-helvetica">${esc(p.category)}</span>`}
     </a>`).join("");
 }
 
