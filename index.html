@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YESASYO</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --bg: #fff;
+    --nav-bg: rgba(255,255,255,.9);
+    --ink-1: rgba(0,0,0,.85);
+    --ink-2: rgba(0,0,0,.75);
+    --ink-3: rgba(0,0,0,.6);
+    --ink-4: rgba(0,0,0,.4);
+    --line: rgba(0,0,0,.14);
+    --ease: cubic-bezier(.2,.7,.1,1);
+    --fs-sm: calc(0.875rem + 5pt);
+    --fs-base: calc(1rem + 5pt);
+    --fs-xl: calc(1.25rem + 5pt);
+    --fs-2xl: calc(1.5rem + 5pt);
+    --fs-4xl: calc(2.25rem + 5pt);
+    --fs-6xl: calc(3.75rem + 5pt);
+    --nav-h: 74px;
+  }
+  html.theme-dark {
+    --bg: #0a0a0b;
+    --nav-bg: rgba(10,10,11,.82);
+    --ink-1: rgba(255,255,255,.94);
+    --ink-2: rgba(255,255,255,.78);
+    --ink-3: rgba(255,255,255,.58);
+    --ink-4: rgba(255,255,255,.4);
+    --line: rgba(255,255,255,.16);
+  }
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  html, body { background: var(--bg); margin: 0; transition: background-color .6s var(--ease); }
+  body { word-break: keep-all; overflow-wrap: break-word; color: var(--ink-1); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .font-helvetica { font-family: Helvetica, Arial, sans-serif; }
+  .hidden { display: none !important; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ---- nav ---- */
+  .nav { position: sticky; top: 0; z-index: 30; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 24px 32px; font-size: var(--fs-sm); transition: background-color .6s var(--ease); }
+  .nav-desktop { display: none; }
+  .nav-mobile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--ink-1); }
+  .nav-m-logo { font-size: 25px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .nav-toggle { background: none; border: 0; padding: 4px 0 4px 8px; color: inherit; cursor: pointer; display: block; }
+  .nav-menu { display: none; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; padding-top: 20px; }
+  .nav-mobile.open .nav-menu { display: flex; }
+  @media (min-width: 768px) {
+    .nav-desktop { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; gap: 32px; }
+    .nav-mobile { display: none; }
+  }
+  .nav-logo { grid-column: span 4; font-weight: 500; color: var(--ink-1); }
+  .nav-link-about { grid-column: span 4; color: var(--ink-2); }
+  .nav-link-archive { grid-column: span 3; color: var(--ink-2); }
+  .nav-link-ig { grid-column: span 1; text-align: right; color: var(--ink-2); }
+  .nav-desktop a { transition: color .3s; }
+  .nav-desktop a:hover { color: var(--ink-1); }
+  #progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: var(--ink-1); transform: scaleX(0); transform-origin: 0 50%; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  html.in-project #progress { opacity: 1; }
+
+  /* ---- site header (wordmark) ---- */
+  .site-header { display: flex; justify-content: center; padding: 64px 0; }
+  .wordmark { font-size: var(--fs-4xl); font-weight: 600; letter-spacing: -0.02em; color: var(--ink-1); }
+  @media (min-width: 768px) { .wordmark { font-size: var(--fs-6xl); } }
+
+  /* ---- home ---- */
+  .home-main { padding: 0 42px 96px; }
+  .project-row { padding: 40px 0; }
+  .project-row-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; }
+  .project-thumb { grid-column: span 12; aspect-ratio: 16/9; overflow: hidden; display: block; position: relative; }
+  .pt-img { position: absolute; inset: 0; transition: transform 1.2s var(--ease); }
+  .project-thumb:hover .pt-img { transform: scale(1.05); }
+  @media (min-width: 768px) { .project-thumb { grid-column: span 8; } }
+  .project-info { grid-column: span 12; font-size: var(--fs-base); line-height: 1.6; color: var(--ink-2); }
+  @media (min-width: 768px) { .project-info { grid-column: span 4; } }
+  .project-info-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .project-title-group { display: flex; align-items: baseline; gap: 8px; }
+  .project-title { font-size: var(--fs-xl); font-weight: 700; color: var(--ink-1); }
+  .project-title:hover { text-decoration: underline; }
+  .project-category { color: var(--ink-4); }
+  .project-year { font-size: 18pt; color: var(--ink-4); }
+  .project-desc { margin-top: 16px; }
+  .project-credits { margin-top: 16px; list-style: none; padding: 0; }
+  .project-credits li { font-size: 12pt; color: var(--ink-3); margin-top: 4px; }
+
+  /* ---- about ---- */
+  .about-hello { margin: 0; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.35; letter-spacing: -.03em; font-weight: 600; color: var(--ink-1); }
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 96px; align-items: end; } }
+  .about-cv { max-width: 460px; }
+  .about-cv h2 { margin: 0 0 14px; font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink-4); }
+  .about-cv ul { list-style: none; margin: 0; padding: 0; }
+  .about-cv li { display: grid; grid-template-columns: 56px 1fr; padding: 5px 0; font-size: 13px; letter-spacing: .01em; color: var(--ink-2); }
+  .about-cv li span:first-child { color: var(--ink-3); }
+  .about-contact { margin-top: 24px; font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+  .about-contact a:hover { text-decoration: underline; }
+  .about-main { margin: 0 auto; max-width: 1200px; padding: 0 32px 96px; line-height: 1.6; color: var(--ink-2); font-size: var(--fs-base); }
+  .about-main p + p { margin-top: 24px; }
+
+  /* ---- archive ---- */
+  .archive-main { padding: 0 42px 96px; }
+  .archive-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (min-width: 768px) { .archive-grid { grid-template-columns: repeat(3, 1fr); } }
+  .archive-item { position: relative; aspect-ratio: 1/1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink-1); }
+  .archive-item .pt-img { z-index: 0; }
+  .archive-item:hover .pt-img { transform: scale(1.06); }
+  .archive-item > span:not(.pt-img) { position: relative; z-index: 2; }
+  .archive-item-title { font-weight: 500; font-size: var(--fs-base); display: block; }
+  .archive-item-category { color: var(--ink-3); font-size: var(--fs-sm); display: block; }
+  .archive-item.on-dark { color: #fff; }
+  .archive-item.on-dark .archive-item-category { color: rgba(255,255,255,.75); }
+  .archive-item.has-img::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.38); z-index: 1; }
+
+  .not-found-main { padding: 96px 32px; text-align: center; color: var(--ink-3); }
+  .back-link { display: inline-block; margin: 24px 32px 0; font-size: var(--fs-sm); color: var(--ink-3); }
+  .back-link:hover { color: var(--ink-1); }
+
+  /* =========================================================
+     Project case study
+     ========================================================= */
+  .project-main { padding-bottom: 0; }
+
+  /* reveal motion */
+  /* reveal: gentle fade only (no sliding, wiping or zooming) */
+  .js .rv { opacity: 0; transition: opacity .7s ease; }
+  .js .rv.in { opacity: 1; }
+  .wipe { position: relative; overflow: hidden; background: rgba(128,128,128,.08); }
+  .js .wipe img { transition: transform 1.2s var(--ease); }
+  .js .rv.in .wipe:hover img { transform: scale(1.03); }
+
+  /* hero */
+  .pv-hero { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; overflow: hidden; display: flex; align-items: flex-end; }
+  .pv-hero-media { position: absolute; left: 0; right: 0; top: -10%; height: 120%; will-change: transform; }
+  .pv-hero-media picture { display: block; height: 100%; }
+  .pv-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hp, 50% 50%); }
+  .js .pv-hero-media img { animation: heroIn 2.4s var(--ease) both; }
+  @keyframes heroIn { from { transform: scale(1.14); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .pv-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.15) 0%, rgba(10,10,11,0) 35%, rgba(10,10,11,.72) 100%); pointer-events: none; }
+  .pv-hero-inner { position: relative; z-index: 2; width: 100%; padding: 0 clamp(20px,4vw,56px) clamp(24px,4vw,48px); display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end; }
+  @media (min-width: 900px) { .pv-hero-inner { grid-template-columns: 1fr auto; } }
+  .pv-title { margin: 0; font-size: clamp(40px, 7vw, 120px); line-height: .9; letter-spacing: -.045em; font-weight: 700; color: #fff; display: flex; flex-wrap: wrap; }
+  .pv-hero.meta-top .pv-hero-inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 100%; padding-top: clamp(24px,4vw,48px); gap: 24px; }
+  .pv-hero.meta-top .pv-meta { order: -1; width: min(300px, 42vw); min-width: 0; }
+  .pv-title { gap: 0 .26em; }
+  .pv-title.long { font-size: clamp(34px, 5.2vw, 90px); }
+  .pv-title.stack { flex-direction: column; font-size: clamp(34px, 5.2vw, 90px); }
+  .wd { display: inline-flex; }
+  .pv-title.on-light { color: rgba(0,0,0,.85); }
+  .chw { display: inline-block; overflow: hidden; padding: 0 .06em .1em; margin: 0 -.06em; }
+  .ch { display: inline-block; }
+  .js .ch { transform: translateY(108%); animation: chUp 1.2s var(--ease) forwards; animation-delay: calc(var(--i) * .07s + .25s); }
+  @keyframes chUp { to { transform: none; } }
+  .pv-meta { list-style: none; margin: 0; padding: 0; min-width: 260px; color: rgba(255,255,255,.9); font-size: 12px; letter-spacing: .02em; }
+  .pv-meta.on-light { color: var(--ink-2); }
+  .pv-meta li { display: flex; justify-content: space-between; gap: 24px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.28); }
+  .pv-meta.on-light li { border-color: var(--line); }
+  .pv-meta li span:first-child { opacity: .6; }
+  .pv-cue { position: absolute; z-index: 2; right: clamp(20px,4vw,56px); top: 28px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .js .pv-hero-inner, .js .pv-cue { animation: fadeUp 1.2s var(--ease) .9s both; }
+  .js .pv-title { animation: none; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* marquee band */
+  .band { overflow: hidden; border-block: 1px solid var(--line); padding: 20px 0; white-space: nowrap; }
+  .band-track { display: flex; width: max-content; animation: mq 46s linear infinite; }
+  .band-item { font-size: clamp(30px, 5.4vw, 84px); font-weight: 600; letter-spacing: -.03em; padding-right: .6em; color: var(--ink-1); }
+  .band-item i { font-style: normal; color: var(--ink-4); padding-left: .6em; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* overview */
+  .ov { max-width: 1440px; margin: 0 auto; padding: clamp(80px,12vw,180px) clamp(20px,4vw,56px) clamp(60px,9vw,130px); display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 900px) { .ov { grid-template-columns: 4fr 7fr; gap: clamp(32px,5vw,96px); } }
+  .ov-label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-4); }
+  .ov-statement { margin: 0 0 40px; font-size: clamp(22px, 2.4vw, 38px); line-height: 1.22; letter-spacing: -.035em; font-weight: 650; color: var(--ink-1); }
+  .ov-text { margin: 0; max-width: 62ch; font-size: 14px; line-height: 2; color: var(--ink-2); }
+  .scope { max-width: 1440px; margin: 0 auto clamp(100px,14vw,200px); padding: 0 clamp(20px,4vw,56px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  @media (min-width: 900px) { .scope { grid-template-columns: repeat(4, 1fr); } }
+  .scope-col { border-top: 1px solid var(--line); padding-top: 16px; }
+  .scope-num { font-size: 12px; color: var(--ink-4); }
+  .scope-col h3 { margin: 8px 0 16px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--ink-1); }
+  .scope-col ul { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 2; color: var(--ink-3); }
+
+  /* sections */
+  .sec { max-width: 1440px; margin: 0 auto clamp(110px,15vw,220px); padding: 0 clamp(20px,4vw,56px); }
+  .sec-num { font-size: 12px; letter-spacing: .16em; color: var(--ink-4); }
+  .sec-head h2 { margin: .5em 0 .7em; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; color: var(--ink-1); }
+  .sec-head p { margin: 0; max-width: 48ch; font-size: 14px; line-height: 2; color: var(--ink-2); }
+  .sec-points { list-style: none; margin: 32px 0 0; padding: 0; max-width: 48ch; border-top: 1px solid var(--line); }
+  .sec-points li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .04em; color: var(--ink-3); }
+  .sec-head.wide { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: clamp(36px,5vw,72px); }
+  @media (min-width: 900px) { .sec-head.wide { grid-template-columns: 4fr 7fr; gap: clamp(32px,5vw,96px); } }
+
+  .fig { margin: 0; }
+  .fig img { width: 100%; height: auto; }
+  .fig figcaption { margin-top: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .p-grid { display: grid; gap: clamp(12px,1.6vw,24px); margin-top: clamp(12px,1.6vw,24px); align-items: start; }
+  .p-full { grid-template-columns: 1fr; }
+  .p-two { grid-template-columns: 1fr; }
+  .p-three { grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .p-two { grid-template-columns: 1fr 1fr; } .p-three { grid-template-columns: repeat(3, 1fr); } }
+
+  /* sticky narrative */
+  .sec-sticky { display: block; }
+  @media (min-width: 900px) {
+    .sec-sticky { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,8fr); gap: clamp(28px,4vw,64px); }
+    .sticky-col { position: sticky; top: calc(var(--nav-h) + 36px); align-self: start; }
+  }
+  .sticky-media { display: grid; gap: clamp(20px,3vw,48px); margin-top: 40px; }
+  @media (min-width: 900px) { .sticky-media { margin-top: 0; } }
+
+  /* full-bleed parallax */
+  .bleed { position: relative; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); height: min(92svh, 1000px); }
+  .bleed img { position: absolute; left: 0; width: 100%; top: -12%; height: 124%; object-fit: cover; will-change: transform; }
+  .bleed-wrap { margin-bottom: clamp(12px,1.6vw,24px); }
+  .bleed figcaption { position: absolute; left: clamp(20px,4vw,56px); bottom: 20px; z-index: 3; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.5); margin: 0; }
+
+  /* process steps */
+  .steps .fig figcaption { display: flex; gap: 12px; }
+  .steps .fig figcaption b { font-weight: 600; color: var(--ink-1); }
+
+  /* before / after */
+  .cmp { position: relative; overflow: hidden; aspect-ratio: 3/4; user-select: none; touch-action: pan-y; background: #111; --pos: 50%; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cmp .cmp-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: #fff; z-index: 3; pointer-events: none; }
+  .cmp-handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 46px; height: 46px; display: grid; place-items: center; background: #fff; color: #111; font-size: 14px; letter-spacing: 2px; }
+  .cmp-tag { position: absolute; top: 16px; z-index: 3; font-size: 11px; letter-spacing: .16em; color: #fff; background: rgba(0,0,0,.5); padding: 6px 10px; pointer-events: none; }
+  .cmp-tag.b { left: 16px; } .cmp-tag.a { right: 16px; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; z-index: 4; }
+  .cmp-hint { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-4); margin-top: 12px; }
+
+  /* horizontal scroll */
+  .hs { position: relative; }
+  .hs-pin { position: sticky; top: 0; height: 100svh; padding-top: var(--nav-h); overflow: hidden; display: flex; flex-direction: column; }
+  .hs-head { padding: clamp(16px,3vh,40px) clamp(20px,4vw,56px) 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 900px) { .hs-head { grid-template-columns: 4fr 7fr; gap: clamp(32px,5vw,96px); } }
+  .hs-head h2 { margin: .3em 0 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1; letter-spacing: -.04em; font-weight: 700; }
+  .hs-head p { margin: 0; max-width: 56ch; font-size: 14px; line-height: 1.95; color: var(--ink-2); align-self: end; }
+  .hs-track { flex: 1; min-height: 0; display: flex; gap: clamp(16px,2vw,32px); padding: clamp(16px,3vh,32px) clamp(20px,4vw,56px); width: max-content; will-change: transform; }
+  .hs-item { margin: 0; height: 100%; display: flex; flex-direction: column; }
+  .hs-item .wipe { flex: 1; min-height: 0; }
+  .hs-item img { height: 100%; width: auto; max-width: none; }
+  .hs-item figcaption { margin-top: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .hs-bar { height: 2px; background: var(--line); margin: 0 clamp(20px,4vw,56px) clamp(16px,3vh,28px); }
+  .hs-bar i { display: block; height: 100%; background: var(--ink-1); transform: scaleX(0); transform-origin: 0 50%; }
+  @media (max-width: 899px) {
+    .hs { height: auto !important; }
+    .hs-pin { position: static; height: auto; }
+    .hs-track { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; transform: none !important; height: 62svh; }
+    .hs-item { flex: 0 0 auto; width: 62vw; scroll-snap-align: start; }
+    .hs-item img { width: 100%; height: 100%; object-fit: cover; }
+    .hs-bar { display: none; }
+  }
+
+  /* poster marquee */
+  .mq-wrap { margin-top: clamp(12px,1.6vw,24px); display: grid; gap: clamp(12px,1.6vw,24px); }
+  .mq { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); }
+  .mq-track { display: flex; gap: clamp(12px,1.6vw,24px); width: max-content; animation: mq 70s linear infinite; padding-left: clamp(12px,1.6vw,24px); }
+  .mq.rev .mq-track { animation-direction: reverse; animation-duration: 82s; }
+  .mq:hover .mq-track { animation-play-state: paused; }
+  .mq-item { height: clamp(220px, 30vw, 460px); overflow: hidden; flex: none; }
+  .mq-item img { height: 100%; width: auto; max-width: none; transition: transform 1s var(--ease); }
+  .mq-item:hover img { transform: scale(1.06); }
+
+  /* typography */
+  .type-grid .fig .wipe { aspect-ratio: 1/1; }
+  .type-grid .fig img { height: 100%; object-fit: cover; }
+
+  /* model stage (scroll-scrub) */
+  .stage { position: relative; height: calc(var(--n) * 80svh + 100svh); margin-bottom: clamp(110px,15vw,220px); }
+  .stage-pin { position: sticky; top: 0; height: 100svh; padding: var(--nav-h) clamp(20px,4vw,56px) 24px; display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1440px; margin: 0 auto; align-items: center; }
+  @media (min-width: 900px) { .stage-pin { grid-template-columns: 5fr 7fr; gap: clamp(32px,5vw,96px); } }
+  .stage-frames { position: relative; height: calc(100svh - var(--nav-h) - 230px); aspect-ratio: 5/7; justify-self: center; overflow: hidden; background: #111; }
+  @media (min-width: 900px) { .stage-frames { height: calc(100svh - var(--nav-h) - 44px); } }
+  .sf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: opacity, transform; }
+  .sf:not(:first-child), .stage-cap:not(:first-child) { opacity: 0; }
+  .stage-info { align-self: center; }
+  @media (min-width: 900px) { .stage-info { order: -1; } }
+  .stage-caps { position: relative; min-height: 110px; margin-top: 32px; }
+  .stage-cap { position: absolute; left: 0; right: 0; top: 0; }
+  .stage-cap h3 { margin: 0 0 8px; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.02em; font-weight: 600; }
+  .stage-cap p { margin: 0; font-size: 13px; line-height: 1.9; color: var(--ink-3); max-width: 44ch; }
+  .stage-ticks { display: flex; gap: 8px; margin-top: 12px; }
+  .stage-ticks i { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .stage-ticks i b { position: absolute; inset: 0; background: var(--ink-1); transform: scaleX(0); transform-origin: 0 50%; }
+  @media (max-width: 899px) { .stage-info { order: 2; } .stage-caps { min-height: 96px; margin-top: 12px; } }
+
+  /* placeholders (assets still to be made) */
+  .ph { position: relative; display: grid; place-items: center; text-align: center; padding: 24px; border: 1px dashed var(--line); background: repeating-linear-gradient(45deg, rgba(128,128,128,.10) 0 10px, transparent 10px 22px); color: var(--ink-3); min-height: 200px; }
+  .ph b { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 8px; font-weight: 500; }
+  .ph span { font-size: 14px; color: var(--ink-2); }
+  .ph small { display: block; margin-top: 6px; font-size: 11px; color: var(--ink-4); letter-spacing: .04em; }
+
+  /* graphic-first galleries */
+  .masonry { column-count: 1; column-gap: clamp(14px,2vw,32px); }
+  @media (min-width: 700px) { .masonry { column-count: 2; } }
+  .masonry .fig { break-inside: avoid; margin: 0 0 clamp(14px,2vw,32px); }
+  .masonry .fig:hover img, .mini-grid .fig:hover img { filter: brightness(1.08); }
+  .p-grid.vcenter { align-items: center; }
+  .compact { max-width: 860px; }
+  .mid { max-width: 1100px; }
+  .space { display: grid; grid-template-columns: 1fr; gap: clamp(24px,3vw,48px); align-items: start; }
+  @media (min-width: 900px) { .space { grid-template-columns: minmax(0,3fr) minmax(0,7fr); } }
+  .space-cmp { max-width: 340px; }
+  @media (min-width: 900px) { .space.solo { grid-template-columns: 1fr; } }
+  .space.solo .mini-grid { max-width: 1100px; grid-template-columns: repeat(3, 1fr); }
+  .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; max-width: 760px; }
+  @media (min-width: 700px) { .mini-grid { grid-template-columns: repeat(3, 1fr); } }
+  .model-grid { display: grid; grid-template-columns: 1fr; gap: clamp(14px,2vw,32px); align-items: start; }
+  @media (min-width: 700px) { .model-grid { grid-template-columns: 1fr 1fr; } .model-grid .fig:nth-child(even) { margin-top: clamp(48px,9vw,160px); } }
+  [data-lb] { cursor: zoom-in; }
+  .sticky-media { grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(14px,2vw,28px); }
+  .sticky-media .ph { min-height: 0; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 80; background: rgba(6,6,7,.95); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+  .lb.open { opacity: 1; pointer-events: auto; }
+  .lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+  .lb figcaption { color: rgba(255,255,255,.7); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .lb button { position: fixed; background: none; border: 0; color: #fff; cursor: pointer; font-size: 34px; line-height: 1; padding: 16px; opacity: .75; transition: opacity .2s; }
+  .lb button:hover { opacity: 1; }
+  .lb-x { top: 10px; right: 14px; }
+  .lb-nav { top: 50%; transform: translateY(-50%); font-size: 46px !important; }
+  .lb-nav.prev { left: 6px; } .lb-nav.next { right: 6px; }
+
+  /* photocards (hover / tap to flip) */
+  .pc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px,2vw,28px); }
+  @media (min-width: 700px) { .pc-grid { grid-template-columns: repeat(3, 1fr); } }
+  .pc { aspect-ratio: 724 / 1129; perspective: 1600px; cursor: pointer; outline: none; }
+  .pc-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+  .pc:hover .pc-in, .pc:focus-visible .pc-in, .pc.flip .pc-in { transform: rotateY(180deg); }
+  .pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .pc-b { transform: rotateY(180deg); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,28px); max-width: 760px; align-items: start; }
+  .pair video { display: block; width: 100%; height: auto; background: #000; }
+  .vid { max-width: 420px; }
+  .vid video { display: block; width: 100%; height: auto; background: #000; }
+
+  /* next project */
+  .next { display: block; border-top: 1px solid var(--line); padding: clamp(60px,9vw,140px) clamp(20px,4vw,56px); max-width: 100%; position: relative; overflow: hidden; }
+  .next small { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-4); }
+  .next strong { display: block; margin-top: 12px; font-size: clamp(18px, 2vw, 30px); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; transition: transform .8s var(--ease); }
+  .next:hover strong { transform: translateX(2vw); }
+  .next i { position: absolute; right: clamp(20px,4vw,56px); top: clamp(60px,9vw,140px); font-style: normal; font-size: clamp(24px,3vw,48px); transition: transform .8s var(--ease); }
+  .next:hover i { transform: translateX(16px); }
+  .project-foot { display: flex; justify-content: space-between; padding: 24px clamp(20px,4vw,56px) 40px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .project-foot a:hover { color: var(--ink-1); }
+
+  @media (max-width: 767px) {
+    :root { --fs-sm: 0.875rem; --fs-base: 0.9375rem; --fs-xl: 1.125rem; --fs-2xl: 1.375rem; --fs-4xl: 2rem; --nav-h: 66px; }
+    .nav { padding: 20px 24px; }
+    .site-header { display: none; }
+    .project-row-grid { display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
+    .home-main, .archive-main { padding-left: 24px; padding-right: 24px; }
+    .project-thumb { width: 100%; aspect-ratio: 3/2; }
+    .project-info { width: 100%; text-align: left; }
+    .project-title-group { display: contents; }
+    .project-info-top { justify-content: flex-start; }
+    .project-desc, .project-credits { display: none; }
+    .project-info-top .project-category { margin-left: auto; }
+    .project-year { font-size: inherit; }
+    .pv-cue { display: none; }
+    .pv-hero.meta-top .pv-hero-inner { display: grid; padding-top: 0; height: auto; }
+    .pv-hero.meta-top .pv-meta { order: 0; width: auto; }
+    .pv-title.stack { font-size: clamp(30px, 9vw, 52px); }
+    .pv-hero-media img { object-position: var(--hpm, 58% 40%); }
+    .pv-meta { min-width: 0; }
+    .bleed { height: 70svh; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band-track, .mq-track { animation: none !important; }
+    .js .rv, .js .wipe img, .js .wipe::after, .js .ch, .js .pv-hero-media img, .js .pv-hero-inner, .js .pv-cue { animation: none !important; transition: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+    .js .wipe::after { transform: scaleY(0); }
+    .js .wipe img { transform: none; }
+    .js .ch { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-desktop">
+    <a href="#/" class="nav-logo">YESASYO</a>
+    <a href="#/about" class="nav-link-about">About</a>
+    <a href="#/archive" class="nav-link-archive">Archive</a>
+    <a href="https://instagram.com/yesasyo" target="_blank" rel="noreferrer" class="nav-link-ig">Instagram</a>
+  </div>
+  <div class="nav-mobile">
+    <a href="#/" class="nav-m-logo">YESASYO</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+    <div class="nav-menu">
+      <a href="#/about">About</a>
+      <a href="#/archive">Archive</a>
+      <a href="https://instagram.com/yesasyo" target="_blank" rel="noreferrer">Instagram</a>
+    </div>
+  </div>
+</nav>
+
+<div id="view-home" class="view">
+  <header class="site-header"><a href="#/" class="wordmark">YESASYO</a></header>
+  <main class="home-main" id="home-rows"></main>
+</div>
+
+<div id="view-about" class="view">
+  <header class="site-header"><a href="#/" class="wordmark">YESASYO</a></header>
+  <main class="about-main">
+    <div class="about-grid">
+      <h1 class="about-hello">안녕하세요,<br>디자이너 윤소연<br>입니다.</h1>
+      <div class="about-cv">
+        <h2>Entertain Work</h2>
+        <ul>
+          <li><span>2019</span><span>전소미 &amp; 옹성우 팬사인회 디자인</span></li>
+          <li><span>2019</span><span>빈폴골프 박성현 팬사인회 디자인</span></li>
+          <li><span>2020</span><span>YEZI Youtube 썸네일 디자인</span></li>
+          <li><span>2020</span><span>바닐라코 프로모션 디자인</span></li>
+          <li><span>2021</span><span>KBS 수원아트홀 연극 브랜딩</span></li>
+          <li><span>2022</span><span>29CM 상세디자인 프리랜서</span></li>
+          <li><span>2022</span><span>BILLBOARD KOREA 매거진 8호 디자인 참여</span></li>
+          <li><span>2024</span><span>YGX 콘텐츠제작팀 디자이너</span></li>
+        </ul>
+        <p class="about-contact"><a href="https://instagram.com/yesasyo" target="_blank" rel="noreferrer">Instagram @yesasyo</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="view-archive" class="view">
+  <header class="site-header"><a href="#/" class="wordmark">YESASYO</a></header>
+  <main class="archive-main">
+    <div class="archive-grid" id="archive-grid"></div>
+  </main>
+</div>
+
+<div id="view-project" class="view">
+  <main class="project-main" id="project-body"></main>
+</div>
+
+<div id="view-404" class="view">
+  <main class="not-found-main">
+    <p>페이지를 찾을 수 없습니다.</p>
+    <a href="#/" class="back-link">홈으로</a>
+  </main>
+</div>
+
+<div id="lb" class="lb" aria-hidden="true">
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <button class="lb-nav prev" type="button" aria-label="Previous">‹</button>
+  <button class="lb-nav next" type="button" aria-label="Next">›</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<script>
+/* =========================================================
+   Standalone single-file site. Images live in images/<project>/.
+   Case-study pages are built from `sections` (see LAYOUTS below).
+   Set SHOW_PLACEHOLDERS = false before publishing to hide the
+   "assets still to add" slots.
+   ========================================================= */
+const SHOW_PLACEHOLDERS = false;
+const IMG = "images/ygx/";
+const y = (f) => IMG + f;
+const zr = (f) => "images/zero/" + f;
+const ks = (f) => "images/kisecrew/" + f;
+const bk = (f) => "images/billboard-korea/" + f;
+
+const PROJECTS = [
+  {
+    slug: "ygx", title: "YGX", category: "Internal Branding", year: "2022–2024", theme: "dark",
+    description: "YGX 콘텐츠제작팀 디자이너로 재직하며 내부 브랜딩, 아카데미 콘텐츠, 인테리어 사이니지, MD까지 브랜드 전반의 디자인을 담당했습니다.",
+    credits: [{ role: "Role", name: "Designer, Content Production Team" }, { role: "Period", name: "2022.09 – 2024.05" }, { role: "Scope", name: "Design 80%" }],
+    placeholderColor: "#0B1A2A",
+    thumb: y("thumb.jpg"),
+    hero: y("hero.jpg"),
+    heroMobile: y("md-silhouette.jpg"),
+    band: ["YGX", "Branding", "Contents", "MD", "Interior"],
+    statement: "명함에서 포스터, 썸네일, 공간 사이니지까지. YGX의 브랜드를 하나의 언어로 이었습니다.",
+    intro: "2022년 9월부터 2024년 5월까지 YGX 콘텐츠제작팀 디자이너로 재직하며 브랜딩, 콘텐츠, MD, 공간 전반의 디자인을 맡았습니다. 로고 통합 프로젝트를 추진해 내부 브랜딩의 기준을 세우고, 이를 명함·출입카드 같은 페이퍼 웨어부터 아카데미 포스터와 유튜브 썸네일, 굿즈, 공간 사이니지까지 온·오프라인의 모든 접점에 적용했습니다.",
+    scope: [
+      { title: "Branding", items: ["Namecard", "Entrance card", "Instagram / HP Renewal", "Paper Design"] },
+      { title: "Contents", items: ["Poster Design", "Academy Contents", "Typography", "AD Project Image"] },
+      { title: "MD", items: ["HEIGHTS x YGX"] },
+      { title: "Interior", items: ["Interior Renewal", "Signage"] },
+    ],
+    sections: [
+      { layout: "sticky", title: "Namecard & Identity",
+        text: "내부 브랜딩의 출발점은 임직원이 매일 손에 쥐는 물건이었습니다. 로고 통합 프로젝트를 기반으로 명함과 출입카드, 문서 양식을 새 아이덴티티로 정리했고, 명함은 임직원용과 대표용 두 가지로 설계해 대표용에는 골드 컬러 포인트를 더해 위계를 나눴습니다. 출입카드는 YGX 로고와 서브 로고만 남겨 어떤 환경에서도 절제된 인상을 유지하도록 했습니다.",
+        points: ["Namecard — Staff / CEO", "Entrance card", "Paper design", "Instagram · HP renewal"],
+        images: [
+          { src: y("brand-card-staff.jpg") },
+          { src: y("brand-card-ceo.jpg") },
+          { src: y("brand-entrance-card.jpg") },
+          { ph: "Logo unification", spec: "통합 전 → 후 정리 보드 · 1:1", ratio: "1 / 1" },
+          { ph: "Instagram · HP renewal", spec: "계정 화면 + 홈페이지 목업 · 16:9", ratio: "16 / 9", span: 2 },
+        ] },
+      { layout: "gallery", title: "Academy Poster",
+        text: "아카데미에서 진행하는 워크숍 컨셉에 맞춰 아티스트별 포스터를 디자인했습니다. 안무가의 이미지와 곡의 무드에 따라 타이포와 컬러 톤을 달리하되, 로고와 정보 배치는 통일해 아카데미 콘텐츠로서의 일관성을 유지했습니다. 인스타그램 스토리는 클래스 스케줄과 형태, 강사 이미지를 고려해 규격을 나누고 양옆 띠를 클래스 컬러로 지정해 한눈에 구분되도록 세팅했습니다. 이미지를 누르면 크게 볼 수 있습니다.",
+        points: ["Workshop poster × 8", "Instagram story — class color system"],
+        images: [
+          { src: y("wp-shutdown.jpg") },
+          { src: y("wp-shoong.jpg") },
+          { src: y("wp-bonabona.jpg") },
+          { src: y("wp-somi.jpg") },
+          { src: y("wp-audrey.jpg") },
+          { src: y("wp-babymonster.jpg") },
+          { src: y("wp-holybang.jpg") },
+          { src: y("wp-babyzoo.jpg") },
+        ],
+        blocks: [
+          { type: "full", cls: "compact", images: [{ ph: "Instagram story set", spec: "Regular / Summer Kamp / Hard Training · 9:16 × 3 + 컬러 띠 시스템 · 16:9", ratio: "16 / 9" }] },
+        ] },
+      { layout: "grid", title: "Typography & Thumbnail",
+        text: "태양 & 리사의 Shoong! 콘텐츠를 위해 레터링과 썸네일을 제작했습니다. 속도감을 표현하려고 글자를 기울이고 가로로 길게 늘인 형태로 설계했고, 같은 서체를 DEUKIE 댄스 튜토리얼 타이틀 등 시리즈 전반으로 확장했습니다. BOP, 리포먼스 비하인드 등 프로모션 썸네일도 함께 디자인했습니다.",
+        points: ["Shoong! logotype", "Series title system", "YouTube thumbnail"],
+        blocks: [
+          { type: "full", images: [{ src: y("type-shoong.jpg") }] },
+          { type: "two", images: [{ src: y("type-deukie-light.jpg") }, { src: y("type-deukie-yellow.jpg") }] },
+          { type: "two", cls: "vcenter", images: [{ src: y("yt-bop.jpg") }, { src: y("yt-shoong.jpg") }, { src: y("yt-reformance.jpg"), span: 2 }] },
+        ] },
+      { layout: "models", title: "MD — HEIGHTS x YGX",
+        text: "HEIGHTS와 협업해 YGX 굿즈 디자인을 진행하고 상품 개발까지 담당했습니다. 후디, 캡, 타월 등 상품 전반에 로고를 적용했고, 룩 컷에서는 어두운 배경 속에서 민트 톤 로고가 은은하게 드러나는 무드가 특징입니다.",
+        images: [
+          { src: y("md-portrait.jpg") },
+          { src: y("md-group.jpg") },
+          { src: y("md-silhouette.jpg") },
+          { src: y("md-hoodie.jpg") },
+          { src: y("md-cap.jpg") },
+          { src: y("md-towel.jpg") },
+        ] },
+      { layout: "space", title: "Interior & Signage",
+        text: "인테리어 리뉴얼과 함께 건물 외벽 사인, A·B 스튜디오 입구 사인, 층별·호실 안내 사이니지를 디자인했습니다. 공간 자체보다 그 위에 올라가는 그래픽, 즉 로고 월과 사인 타이포, 안내 체계를 중심으로 정리했습니다. 슬라이더를 움직여 공사 전과 후를 비교해 보세요.",
+        points: ["Building logo · A / B Studio entrance sign", "Floor directory · Direction · Room sign", "Studio logo wall"],
+        compare: { before: y("int-before-corridor.jpg"), after: y("int-after-corridor.jpg"), cap: "Corridor — before / after" },
+        images: [
+          { src: y("ext-a-studio.jpg") },
+          { src: y("ext-b-studio.jpg") },
+          { src: y("way-directory.jpg") },
+          { src: y("way-direction.jpg") },
+          { src: y("way-vocal.jpg") },
+          { src: y("int-logo-wall.jpg") },
+        ] },
+    ],
+  },
+  {
+    slug: "billboard-korea", title: "BILLBOARD KOREA", category: "Editorial Design", year: "2022", theme: "dark",
+    description: "빌보드 코리아 7월호(VOL.8) 매거진 디자이너로 참여해 BLANK2Y 커버 스토리를 중심으로 표지, 내지, 포토북, 포토카드, 상세페이지까지 디자인했습니다.",
+    credits: [{ role: "Period", name: "2022.05 – 2022.07" }, { role: "Scope", name: "Design 40% / Arrange 80%" }],
+    placeholderColor: "#1A0A0A",
+    thumb: bk("thumb.jpg"),
+    hero: bk("hero.jpg"),
+    heroPos: "50% 35%",
+    heroPosMobile: "82% 50%",
+    heroMetaTop: true,
+    titleStack: true,
+    band: ["Billboard Korea", "Cover", "Editorial", "Photobook", "Detail Page"],
+    statement: "표지에서 내지, 포토북, 상세페이지까지. 한 호의 매거진을 하나의 그래픽 시스템으로 설계했습니다.",
+    intro: "2022년 5월부터 7월까지 빌보드 코리아 7월호(VOL.8) 매거진 디자인 프로젝트에 참여했습니다. BLANK2Y를 중심으로 한 커버 스토리와 포토북, 포토카드를 디자인하고, 카테고리와 기사의 성격에 맞춘 레이아웃으로 내지를 전개했습니다. 책 한 권의 디자인에서 그치지 않고, 판매용 홈페이지 상세페이지까지 이어지는 비주얼을 정리했습니다.",
+    scope: [
+      { title: "Cover", items: ["Cover — Red / Blue"] },
+      { title: "Editorial", items: ["Magazine layout", "Chart & feature pages"] },
+      { title: "Photobook", items: ["Cover story", "Photocard × 5 + group"] },
+      { title: "Web", items: ["HP detail page"] },
+    ],
+    sections: [
+      { layout: "grid", title: "Cover",
+        text: "빌보드 코리아 7월호 커버를 레드와 블루 두 가지 버전으로 디자인했습니다. 같은 비주얼에 로고와 배경 컬러를 달리 적용해 한 호의 서로 다른 인상을 만들었고, 로고 컬러가 사진의 색에서 자연스럽게 이어지도록 맞췄습니다.",
+        points: ["Cover — Red", "Cover — Blue"],
+        blocks: [{ type: "two", images: [{ src: bk("cover-red.jpg") }, { src: bk("cover-blue.jpg") }] }] },
+      { layout: "gallery", title: "Editorial Layout",
+        text: "카테고리와 기사의 성격에 맞춰 레이아웃을 달리했습니다. 차트 페이지는 컬러 블록과 표로 정보를 구조화하고, 아티스트 소개 페이지는 큰 타이포그래피와 이미지로 인상을 만들었으며, 피처 기사는 와이드 이미지와 다단 본문으로 가독성을 확보했습니다. 이미지를 누르면 크게 볼 수 있습니다.",
+        points: ["Chart — K-POP On Charts / Global 200", "Artist — YLN Foreign / SHAUN", "Feature — BTS's Next Step / The Market / The Venue"],
+        images: [{ src: bk("spread-02.jpg") }, { src: bk("spread-14.jpg") }, { src: bk("spread-04.jpg") }, { src: bk("spread-09.jpg") }, { src: bk("spread-07.jpg") }, { src: bk("spread-17.jpg") }] },
+      { layout: "gallery", title: "Cover Story & Photobook",
+        text: "BLANK2Y 커버 스토리를 포토북으로 확장했습니다. 멤버별 이름 타이포와 사인을 이미지와 함께 배치하고, 레드 배경 화보와 화이트 여백의 대비로 페이지마다 리듬을 만들었습니다.",
+        points: ["Opening spread", "Member spreads — name typography & signature"],
+        images: [{ src: bk("story-20.jpg") }, { src: bk("story-21.jpg") }, { src: bk("story-24.jpg") }, { src: bk("story-26.jpg") }] },
+      { layout: "cards", title: "Photocard",
+        text: "포토북과 함께 제공되는 랜덤 포토카드 5종과 단체 카드를 디자인했습니다. 앞면은 화보 컷, 뒷면은 BLANK2Y 로고와 멤버의 사인, 이름으로 구성했습니다. 카드에 마우스를 올리면(모바일은 터치) 앞뒤를 볼 수 있습니다.",
+        points: ["Member card × 5", "Group card × 1"],
+        cards: [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]].map(([f, b]) => ({ front: bk("card-" + String(f).padStart(2, "0") + ".jpg"), back: bk("card-" + String(b).padStart(2, "0") + ".jpg") })) },
+      { layout: "sticky", title: "Web Detail Page",
+        text: "판매용 홈페이지 상세페이지를 디자인했습니다. 매거진 내지 스프레드를 목업으로 보여주며 주요 기사와 구성을 소개하는 구조로, 긴 스크롤 안에서 책의 분위기가 전달되도록 정리했습니다.",
+        points: ["HP detail page — Magazine VOL.8"],
+        images: [{ src: bk("detail-page.jpg"), span: 2, w: 520 }] },
+    ],
+  },
+  {
+    slug: "kisecrew", title: "KISECREW", category: "Graphic Design", year: "2024–2025",
+    description: "아티스트 기획가가 설립한 댄스 스튜디오의 브랜딩과 홍보물을 디자인했습니다. 댄스에 운동 카테고리를 접목한 아이덴티티를 비주얼로 풀어냈습니다.",
+    credits: [{ role: "Period", name: "2024.08 – 2025.01" }, { role: "Scope", name: "Editorial Design 100%" }],
+    placeholderColor: "#D9D9D6",
+    thumb: ks("thumb.jpg"),
+    hero: ks("hero.jpg"),
+    heroPos: "50% 55%",
+    band: ["KISECREW", "Branding", "Poster", "Instagram", "Dance Studio"],
+    statement: "댄스와 운동 사이, 크루의 에너지를 하나의 그래픽 언어로 만들었습니다.",
+    intro: "KISECREW는 아티스트 기획가가 설립한 댄스 스튜디오입니다. 2024년 8월부터 2025년 1월까지 스튜디오의 브랜드 아이덴티티와 홍보물을 디자인했습니다. 댄스에 운동 카테고리를 접목한 스튜디오의 성격을 중심으로 타이포 로고와 컬러, 클래스 포스터와 인스타그램 콘텐츠의 규칙을 정리해 일관된 인상을 만들었습니다.",
+    scope: [
+      { title: "Branding", items: ["Identity", "Invitation design", "Weekly schedule"] },
+      { title: "Poster", items: ["Audition class", "Pop-up class", "Winter camp"] },
+      { title: "Instagram", items: ["IG poster series"] },
+    ],
+    sections: [
+      { layout: "grid", title: "Branding",
+        text: "스튜디오 오픈을 알리는 초대장과 인스타그램 스토리용 위클리 스케줄을 디자인했습니다. 레드 로고 컬러를 중심으로 초대장은 인물 컷과 큰 타이포로 인상을 만들고, 위클리 스케줄은 요일별 클래스 정보를 한눈에 읽히도록 정리했습니다.",
+        points: ["Invitation", "Weekly schedule — Instagram story"],
+        blocks: [{ type: "two", cls: "mid", images: [{ src: ks("invitation.jpg") }, { src: ks("weekly.jpg") }] }] },
+      { layout: "gallery", title: "Poster & Instagram",
+        text: "오디션 클래스, 팝업 클래스, 윈터 캠프 등 클래스 성격에 맞춰 포스터를 디자인했습니다. 굵은 로고 타이포를 기준으로 클래스마다 컬러와 레터링을 달리하되, 로고와 정보 배치는 통일해 시리즈로 읽히게 했습니다. 이미지를 누르면 크게 볼 수 있습니다.",
+        points: ["Audition class — Orange", "Pop-up class — December / One Love", "Winter Camp 2025"],
+        images: [{ src: ks("poster-audition.jpg") }, { src: ks("poster-december.jpg") }, { src: ks("poster-wintercamp.jpg") }, { src: ks("poster-onelove.jpg") }, { src: ks("poster-wintercamp-story.jpg") }] },
+      { layout: "space", title: "Studio",
+        text: "로고 월과 클래스 현장 등 스튜디오에 적용된 브랜드의 모습입니다.",
+        compare: null,
+        images: [{ src: ks("studio-01.jpg") }, { src: ks("studio-02.jpg") }, { src: ks("studio-03.jpg") }] },
+    ],
+  },
+  {
+    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "dark",
+    description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
+    credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
+    placeholderColor: "#0E1012",
+    thumb: zr("thumb.jpg"),
+    hero: zr("key-wide.jpg"),
+    heroMobile: zr("hero-m.jpg"),
+    heroPos: "50% 50%", heroPosMobile: "50% 50%",
+    band: ["ZERO", "Key Visual", "Poster", "Motion"],
+    statement: "비어 있음에서 시작된 하나의 오브젝트, 크롬 요요.",
+    intro: "ZERO는 가시 달린 크롬 요요를 중심 오브젝트로 한 개인 비주얼 프로젝트입니다. 황량한 들판에 매달린 요요와 인물을 담은 와이드 키 비주얼, 오브젝트를 가까이에서 보여주는 세로 포스터, 그리고 요요가 움직이는 모션까지 하나의 톤으로 이어지도록 구성했습니다.",
+    sections: [
+      { layout: "grid", title: "Key Visual",
+        text: "고목과 들판 위에 매달린 요요, 그리고 인물의 옆모습을 한 프레임에 담은 와이드 키 비주얼입니다. 우측 하단의 ZERO 로고 레터링이 프로젝트의 이름을 각인합니다.",
+        blocks: [{ type: "full", images: [{ src: zr("key-wide.jpg") }] }] },
+      { layout: "pair", title: "Poster & Motion",
+        text: "체인과 보석이 박힌 크롬 요요를 클로즈업한 세로 포스터와, 같은 오브젝트가 움직이는 모션입니다. 흐릿한 은빛 배경 위에서 질감과 광택이 가장 먼저 읽히도록 했습니다.",
+        image: zr("poster.jpg"), video: zr("motion.mp4"), poster: zr("poster.jpg") },
+    ],
+  },
+  {
+    slug: "yesasyo", title: "YESASYO", category: "Personal Branding", year: "Ongoing",
+    description: "'Yes as Yo' 슬로건을 중심으로, 재밌게 긍정적으로라는 태도를 담은 디자이너의 개인 아카이브.",
+    credits: [],
+    placeholderColor: "#EDE9E1",
+  },
+];
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function bg(p, key) {
+  const src = p[key] || p.thumb;
+  return src ? `background-image:url('${src}');background-size:cover;background-position:center` : "";
+}
+function creditsHtml(p) {
+  return p.credits.map((c) => `<li>${esc(c.role)} | ${esc(c.name)}</li>`).join("");
+}
+const pad2 = (n) => String(n).padStart(2, "0");
+const lumOf = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+
+/* figure / placeholder. `cap` may contain <b> (trusted, authored here). */
+function fig(item, i = 0, alt = "") {
+  if (typeof item === "string") item = { src: item };
+  if (item.ph) {
+    if (!SHOW_PLACEHOLDERS) return "";
+    return `<div class="ph rv" style="aspect-ratio:${item.ratio || "16 / 9"};--d:${(i * 0.08).toFixed(2)}s${item.span ? `;grid-column:span ${item.span}` : ""}"><div><b>Asset to add</b><span>${esc(item.ph)}</span><small>${esc(item.spec || "")}</small></div></div>`;
+  }
+  return `<figure class="fig rv" style="--d:${(i * 0.08).toFixed(2)}s${item.span ? `;grid-column:span ${item.span}` : ""}${item.w ? `;max-width:${item.w}px` : ""}"><div class="wipe"><img loading="lazy" decoding="async" data-lb src="${item.src}" alt="${esc(item.alt || alt)}"></div>${item.cap ? `<figcaption>${item.cap}</figcaption>` : ""}</figure>`;
+}
+function block(b, alt) {
+  const html = b.images.map((it, i) => fig(it, i, alt)).join("");
+  if (!html.trim()) return "";
+  return `<div class="p-grid p-${b.type} ${b.cls || ""}">${html}</div>`;
+}
+function head(s, i, wide) {
+  return `<header class="sec-head ${wide ? "wide" : ""} rv">
+    <div><span class="sec-num font-helvetica">${pad2(i + 1)}</span><h2>${esc(s.title)}</h2></div>
+    <div><p>${esc(s.text)}</p>${(s.points || []).length ? `<ul class="sec-points font-helvetica">${s.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>
+  </header>`;
+}
+function headSticky(s, i) {
+  return `<header class="sec-head rv"><span class="sec-num font-helvetica">${pad2(i + 1)}</span><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${(s.points || []).length ? `<ul class="sec-points font-helvetica">${s.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</header>`;
+}
+
+/* ---------- section layouts ---------- */
+const LAYOUTS = {
+  sticky(s, i, p) {
+    return `<section class="sec sec-sticky" id="s${i + 1}"><div class="sticky-col">${headSticky(s, i)}</div><div class="sticky-media">${s.images.map((it, k) => fig(it, 0, p.title)).join("")}</div></section>`;
+  },
+  bleed(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}
+      <div class="bleed-wrap"><figure class="fig bleed rv"><img data-parallax=".14" loading="lazy" decoding="async" src="${s.bleed.src}" alt="${esc(p.title + " — " + s.title)}"><figcaption>${s.bleed.cap}</figcaption></figure></div>
+      ${(s.blocks || []).map((b) => block(b, p.title)).join("")}</section>`;
+  },
+  compare(s, i, p) {
+    const cmps = s.compare.map((c, k) => `<figure class="fig rv" style="--d:${k * 0.1}s">
+      <div class="cmp" data-cmp>
+        <img class="cmp-after" src="${c.after}" alt="${esc(c.cap)} — after" loading="lazy" decoding="async">
+        <img class="cmp-before" src="${c.before}" alt="${esc(c.cap)} — before" loading="lazy" decoding="async">
+        <span class="cmp-tag b">BEFORE</span><span class="cmp-tag a">AFTER</span>
+        <span class="cmp-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="${esc(c.cap)} before / after">
+      </div>
+      </figure>`).join("");
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="p-grid p-two" style="margin-top:0">${cmps}</div>${(s.blocks || []).map((b) => block(b, p.title)).join("")}</section>`;
+  },
+  hscroll(s, i, p) {
+    const items = s.images.map((it, k) => `<figure class="hs-item rv"><div class="wipe"><img loading="eager" decoding="async" src="${it.src}" alt="${esc(p.title + " — " + it.cap)}"></div><figcaption>${esc(it.cap)}</figcaption></figure>`).join("");
+    return `<section class="hs" id="s${i + 1}" data-hs><div class="hs-pin">
+      <header class="hs-head"><div><span class="sec-num font-helvetica">${pad2(i + 1)}</span><h2>${esc(s.title)}</h2></div><p>${esc(s.text)}</p></header>
+      <div class="hs-track">${items}</div><div class="hs-bar"><i></i></div></div></section>`;
+  },
+  marquee(s, i, p) {
+    const rows = s.rows.map((row, r) => {
+      const list = row.concat(row).concat(row).concat(row);
+      return `<div class="mq ${r % 2 ? "rev" : ""}"><div class="mq-track">${list.map((src) => `<div class="mq-item"><img loading="eager" decoding="async" src="${src}" alt="${esc(p.title + " — " + s.title)}"></div>`).join("")}</div></div>`;
+    }).join("");
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="mq-wrap rv">${rows}</div>${(s.blocks || []).map((b) => block(b, p.title)).join("")}</section>`;
+  },
+  models(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="model-grid">${s.images.map((it, k) => fig(it, k % 2, p.title)).join("")}</div></section>`;
+  },
+  cards(s, i, p) {
+    const cards = s.cards.map((c, k) => `<div class="pc rv" style="--d:${((k % 3) * 0.08).toFixed(2)}s" tabindex="0"><div class="pc-in"><img class="pc-f" src="${c.front}" alt="${esc(p.title + " — photocard " + (k + 1) + " front")}" loading="lazy" decoding="async"><img class="pc-b" src="${c.back}" alt="${esc(p.title + " — photocard " + (k + 1) + " back")}" loading="lazy" decoding="async"></div></div>`).join("");
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="pc-grid">${cards}</div></section>`;
+  },
+  pair(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="pair"><figure class="fig rv"><img loading="lazy" decoding="async" data-lb src="${s.image}" alt="${esc(p.title + " — poster")}"></figure><div class="rv"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></div></div></section>`;
+  },
+  video(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="vid rv"><video src="${s.video}" poster="${s.poster}" controls muted loop playsinline preload="metadata"></video></div></section>`;
+  },
+  gallery(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="masonry">${s.images.map((it, k) => fig(it, k % 4, p.title)).join("")}</div>${(s.blocks || []).map((b) => block(b, p.title)).join("")}</section>`;
+  },
+  space(s, i, p) {
+    const c = s.compare;
+    const slider = !c ? "" : `<figure class="fig rv"><div class="cmp" data-cmp>
+        <img class="cmp-after" src="${c.after}" alt="${esc(c.cap)} — after" loading="lazy" decoding="async">
+        <img class="cmp-before" src="${c.before}" alt="${esc(c.cap)} — before" loading="lazy" decoding="async">
+        <span class="cmp-tag b">BEFORE</span><span class="cmp-tag a">AFTER</span><span class="cmp-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="${esc(c.cap)}"></div>
+      </figure>`;
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="space${c ? "" : " solo"}">${c ? `<div class="space-cmp">${slider}</div>` : ""}<div class="mini-grid">${s.images.map((it, k) => fig(it, k % 3, p.title)).join("")}</div></div></section>`;
+  },
+  grid(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}${s.blocks.map((b) => block(b, p.title)).join("")}</section>`;
+  },
+  stage(s, i, p) {
+    const n = s.frames.length;
+    return `<section id="s${i + 1}"><div class="stage" data-stage style="--n:${n}"><div class="stage-pin">
+        <div class="stage-info">${headSticky({ ...s, points: [] }, i)}
+          <div class="stage-caps">${s.frames.map((f, k) => `<div class="stage-cap"><h3><span class="font-helvetica" style="color:var(--ink-4);font-weight:400;font-size:12px;letter-spacing:.12em">${pad2(k + 1)} / ${pad2(n)}</span>&nbsp;&nbsp;${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join("")}</div>
+          <div class="stage-ticks">${s.frames.map(() => `<i><b></b></i>`).join("")}</div></div>
+        <div class="stage-frames">${s.frames.map((f) => `<img class="sf" src="${f.src}" alt="${esc(p.title + " — " + f.t)}" decoding="async">`).join("")}</div>
+      </div></div>
+      <div class="sec" style="margin-bottom:0">${(s.blocks || []).map((b) => block(b, p.title)).join("")}</div></section>`;
+  },
+};
+
+/* ---------- views ---------- */
+function renderHome() {
+  document.getElementById("home-rows").innerHTML = PROJECTS.map((p) => `
+    <article class="project-row">
+      <div class="project-row-grid">
+        <a href="#/project/${p.slug}" class="project-thumb" style="background-color:${p.placeholderColor}"><span class="pt-img" style="${bg(p, "thumb")}"></span></a>
+        <div class="project-info">
+          <div class="project-info-top">
+            <div class="project-title-group">
+              <a href="#/project/${p.slug}" class="project-title">${esc(p.title)}</a>
+              <span class="project-category font-helvetica">${esc(p.category)}</span>
+            </div>
+            <span class="project-year font-helvetica">${esc(p.year)}</span>
+          </div>
+          <p class="project-desc font-helvetica">${esc(p.description)}</p>
+          <ul class="project-credits">${creditsHtml(p)}</ul>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function renderArchive() {
+  document.getElementById("archive-grid").innerHTML = PROJECTS.map((p) => `
+    <a href="#/project/${p.slug}" class="archive-item${p.thumb ? " has-img" : ""}${p.thumb || lumOf(p.placeholderColor) < 0.5 ? " on-dark" : ""}" style="background-color:${p.placeholderColor}">
+      <span class="pt-img" style="${bg(p, "thumb")}"></span>
+      <span class="archive-item-title">${esc(p.title)}</span>
+      <span class="archive-item-category font-helvetica">${esc(p.category)}</span>
+    </a>`).join("");
+}
+
+function renderProject(slug) {
+  const idx = PROJECTS.findIndex((proj) => proj.slug === slug);
+  const el = document.getElementById("project-body");
+  if (idx < 0) { el.innerHTML = ""; return null; }
+  const p = PROJECTS[idx];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const dark = p.theme === "dark";
+  const hasHero = !!p.hero;
+  const onLight = !hasHero && lumOf(p.placeholderColor) >= 0.5;
+  let ci = 0;
+  const titleHtml = p.title.split(" ").map((w) => `<span class="wd">${[...w].map((c) => `<span class="chw"><span class="ch" style="--i:${ci++}">${esc(c)}</span></span>`).join("")}</span>`).join("");
+  const meta = [{ role: "Category", name: p.category }, { role: "Year", name: p.year }].concat(p.credits);
+  const hero = `<section class="pv-hero${p.heroMetaTop ? " meta-top" : ""}" style="background:${p.placeholderColor}">
+      ${hasHero ? `<div class="pv-hero-media" data-parallax=".18" style="--hp:${p.heroPos || "50% 50%"};--hpm:${p.heroPosMobile || "58% 40%"}"><picture>${p.heroMobile ? `<source media="(max-width:767px)" srcset="${p.heroMobile}">` : ""}<img src="${p.hero}" alt="${esc(p.title)}"></picture></div><div class="pv-hero-shade"></div>` : ""}
+      ${hasHero ? `<span class="pv-cue">Scroll ↓</span>` : ""}
+      <div class="pv-hero-inner"><h1 class="pv-title ${onLight ? "on-light" : ""} ${p.title.length > 9 ? "long" : ""} ${p.titleStack ? "stack" : ""}" aria-label="${esc(p.title)}">${titleHtml}</h1>
+        <ul class="pv-meta font-helvetica ${onLight ? "on-light" : ""}">${meta.map((c) => `<li><span>${esc(c.role)}</span><span>${esc(c.name)}</span></li>`).join("")}</ul></div></section>`;
+  const band = ""; const _unusedBand = p.band ? `<div class="band" aria-hidden="true"><div class="band-track">${[0, 1].map(() => p.band.concat(p.band).map((w) => `<span class="band-item">${esc(w)}<i>—</i></span>`).join("")).join("")}</div></div>` : "";
+  const ov = `<section class="ov"><div class="ov-label rv">Overview</div><div>${p.statement ? `<h2 class="ov-statement rv">${esc(p.statement)}</h2>` : ""}<p class="ov-text font-helvetica rv" style="--d:.1s">${esc(p.intro || p.description)}</p></div></section>`;
+  const scope = (p.scope || []).length ? `<div class="scope">${p.scope.map((s, k) => `<div class="scope-col rv" style="--d:${k * 0.08}s"><span class="scope-num font-helvetica">${pad2(k + 1)}</span><h3>${esc(s.title)}</h3><ul class="font-helvetica">${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>` : "";
+  const sections = (p.sections || []).map((s, i) => LAYOUTS[s.layout](s, i, p)).join("");
+  const nextHtml = `<a href="#/project/${next.slug}" class="next"><small>Next project</small><strong>${esc(next.title)}</strong><i>→</i></a>
+    <div class="project-foot"><a href="#/archive">← Archive</a><a href="#/">All projects</a></div>`;
+  el.innerHTML = hero + band + ov + scope + sections + nextHtml;
+  return p;
+}
+
+/* ---------- motion ---------- */
+const M = { io: null, par: [], stages: [], hs: [], cmps: [] };
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desktopHS = () => matchMedia("(min-width: 900px)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function sweep(el) {
+  const range = el.querySelector("input");
+  let stop = false;
+  const cancel = () => { stop = true; };
+  range.addEventListener("input", cancel, { once: true });
+  el.addEventListener("pointerdown", cancel, { once: true });
+  const t0 = performance.now(), dur = 2600;
+  (function step(now) {
+    if (stop) return;
+    const t = clamp((now - t0) / dur, 0, 1);
+    const v = 50 + 34 * Math.sin(t * Math.PI * 2) * (1 - t);
+    el.style.setProperty("--pos", v.toFixed(1) + "%");
+    range.value = v;
+    if (t < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+function initMotion() {
+  if (M.io) M.io.disconnect();
+  const root = document.getElementById("project-body");
+  M.par = [...root.querySelectorAll("[data-parallax]")];
+  M.stages = [...root.querySelectorAll("[data-stage]")].map((r) => ({
+    root: r, frames: [...r.querySelectorAll(".sf")], caps: [...r.querySelectorAll(".stage-cap")], ticks: [...r.querySelectorAll(".stage-ticks b")],
+  }));
+  M.hs = [...root.querySelectorAll("[data-hs]")].map((r) => ({ root: r, track: r.querySelector(".hs-track"), bar: r.querySelector(".hs-bar i") }));
+  root.querySelectorAll("[data-cmp]").forEach((c) => {
+    const range = c.querySelector("input");
+    range.addEventListener("input", () => c.style.setProperty("--pos", range.value + "%"));
+  });
+  M.io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      M.io.unobserve(e.target);
+      const c = e.target.querySelector("[data-cmp]");
+      if (c && !reduced) setTimeout(() => sweep(c), 700);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+  root.querySelectorAll(".rv").forEach((n) => M.io.observe(n));
+  root.querySelectorAll('.hs img, .mq img').forEach((im) => { if (!im.complete) im.addEventListener('load', () => { layoutHS(); onScroll(); }, { once: true }); });
+  layoutHS();
+  update();
+}
+
+function layoutHS() {
+  const vh = innerHeight, vw = innerWidth;
+  M.hs.forEach((h) => {
+    const items = [...h.track.querySelectorAll(".hs-item")];
+    if (!desktopHS()) { h.root.style.height = ""; h.track.style.transform = ""; items.forEach((it) => (it.style.width = "")); return; }
+    items.forEach((it) => {
+      const im = it.querySelector("img");
+      const box = it.querySelector(".wipe");
+      if (im.naturalWidth && box.clientHeight) it.style.width = Math.round((box.clientHeight * im.naturalWidth) / im.naturalHeight) + "px";
+    });
+    const trackW = h.track.scrollWidth;
+    h.root.style.height = (trackW - vw + vh) + "px";
+    h.trackW = trackW;
+  });
+}
+
+function update() {
+  if (!document.getElementById("view-project").classList.contains("active")) return;
+  const vh = innerHeight, vw = innerWidth;
+  const doc = document.documentElement;
+  const total = doc.scrollHeight - vh;
+  document.getElementById("progress").style.transform = `scaleX(${total > 0 ? clamp(scrollY / total, 0, 1) : 0})`;
+
+  if (!reduced) {
+    M.par.forEach((el) => {
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -300 || box.top > vh + 300) return;
+      const slack = (el.offsetHeight - box.height) / 2;
+      let ty = ((box.top + box.height / 2) - vh / 2) * -parseFloat(el.dataset.parallax);
+      ty = clamp(ty, -slack, slack);
+      el.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
+    });
+  }
+
+  M.stages.forEach((st) => {
+    const r = st.root.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > vh * 2) return;
+    const n = st.frames.length;
+    const p = clamp(-r.top / (r.height - vh), 0, 1);
+    const t = p * n;
+    st.frames.forEach((f, i) => {
+      const o = i === 0 ? 1 : clamp((t - i) / 0.35, 0, 1);
+      f.style.opacity = o;
+      f.style.transform = `scale(${(1.02 + 0.1 * clamp(t - i, 0, 1)).toFixed(3)})`;
+      f.style.zIndex = i + 1;
+      const fadeIn = i === 0 ? 1 : clamp((t - i - 0.05) / 0.25, 0, 1);
+      const fadeOut = i === n - 1 ? 1 : clamp((i + 1 - t) / 0.2, 0, 1);
+      const co = fadeIn * fadeOut;
+      st.caps[i].style.opacity = co;
+      st.caps[i].style.transform = `translateY(${((1 - co) * 14).toFixed(1)}px)`;
+      st.ticks[i].style.transform = `scaleX(${clamp(t - i, 0, 1).toFixed(3)})`;
+    });
+  });
+
+  if (desktopHS()) {
+    M.hs.forEach((h) => {
+      const r = h.root.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      const p = clamp(-r.top / (r.height - vh), 0, 1);
+      const dist = (h.trackW || h.track.scrollWidth) - vw;
+      h.track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+      h.bar.style.transform = `scaleX(${p.toFixed(3)})`;
+    });
+  }
+}
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { ticking = false; update(); });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", () => { layoutHS(); onScroll(); });
+window.addEventListener("load", () => { layoutHS(); update(); });
+
+/* ---------- lightbox ---------- */
+const LB = { el: document.getElementById("lb"), list: [], i: 0 };
+function lbShow(i) {
+  LB.i = (i + LB.list.length) % LB.list.length;
+  const it = LB.list[LB.i];
+  LB.el.querySelector("img").src = it.src;
+  LB.el.querySelector("figcaption").textContent = (it.cap ? it.cap + "  ·  " : "") + (LB.i + 1) + " / " + LB.list.length;
+}
+function lbOpen(list, i) {
+  LB.list = list;
+  lbShow(i);
+  LB.el.classList.add("open");
+  LB.el.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function lbClose() {
+  LB.el.classList.remove("open");
+  LB.el.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+document.getElementById("project-body").addEventListener("click", (e) => {
+  const pc = e.target.closest(".pc");
+  if (pc) { pc.classList.toggle("flip"); return; }
+  const im = e.target.closest("img[data-lb]");
+  if (!im) return;
+  const scope = im.closest("section") || document;
+  const imgs = [...scope.querySelectorAll("img[data-lb]")];
+  lbOpen(imgs.map((x) => ({ src: x.currentSrc || x.src, cap: (x.closest("figure")?.querySelector("figcaption")?.textContent || "").trim() })), imgs.indexOf(im));
+});
+LB.el.addEventListener("click", (e) => {
+  if (e.target.closest(".lb-nav.prev")) lbShow(LB.i - 1);
+  else if (e.target.closest(".lb-nav.next")) lbShow(LB.i + 1);
+  else if (!e.target.closest("img")) lbClose();
+});
+document.addEventListener("keydown", (e) => {
+  if (!LB.el.classList.contains("open")) return;
+  if (e.key === "Escape") lbClose();
+  else if (e.key === "ArrowLeft") lbShow(LB.i - 1);
+  else if (e.key === "ArrowRight") lbShow(LB.i + 1);
+});
+window.addEventListener("hashchange", lbClose);
+
+/* ---------- routing ---------- */
+function setActiveView(id) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === id));
+}
+function setTheme(dark, inProject) {
+  const r = document.documentElement;
+  r.classList.toggle("theme-dark", !!dark);
+  r.classList.toggle("in-project", !!inProject);
+}
+
+function route() {
+  const hash = location.hash.slice(1) || "/";
+  let dark = false, inProject = false;
+  if (hash === "/") {
+    renderHome();
+    setActiveView("view-home");
+  } else if (hash === "/about") {
+    setActiveView("view-about");
+  } else if (hash === "/archive") {
+    renderArchive();
+    setActiveView("view-archive");
+  } else if (hash.startsWith("/project/")) {
+    const p = renderProject(hash.slice("/project/".length));
+    if (p) { dark = p.theme === "dark"; inProject = true; setActiveView("view-project"); }
+    else setActiveView("view-404");
+  } else {
+    setActiveView("view-404");
+  }
+  setTheme(dark, inProject);
+  window.scrollTo(0, 0);
+  if (inProject) initMotion();
+}
+
+window.addEventListener("hashchange", route);
+
+const navMobile = document.querySelector(".nav-mobile");
+const navToggle = navMobile.querySelector(".nav-toggle");
+function setMenu(open) {
+  navMobile.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", open);
+}
+navToggle.addEventListener("click", () => setMenu(!navMobile.classList.contains("open")));
+navMobile.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+route();
+</script>
+</body>
+</html>
