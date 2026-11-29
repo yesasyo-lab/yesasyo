@@ -341,7 +341,15 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,28px); max-width: 760px; align-items: start; }
   .pair video { display: block; width: 100%; height: auto; background: #000; }
   .center-vid { display: flex; justify-content: center; }
-  .center-vid video { display: block; width: min(100%, 560px); height: auto; background: #000; }
+  .nm { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .nm li { position: relative; padding: clamp(20px,3vw,40px) 0 0 clamp(0px,1vw,12px); }
+  .nm li + li::before { content: "→"; position: absolute; left: -0.5em; top: clamp(20px,3vw,40px); color: var(--ink-4); font-size: clamp(14px,1.6vw,22px); }
+  .nm b { display: block; font-size: clamp(30px,6vw,96px); line-height: 1; letter-spacing: -.04em; font-weight: 700; color: var(--ink-1); }
+  .nm li:not(.last) b { color: var(--ink-4); }
+  .nm span { display: block; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+  @media (max-width: 640px) { .nm { grid-template-columns: 1fr 1fr; gap: 28px 0; } .nm li:nth-child(3)::before { content: none; } }
+  .center-vid video, .center-vid img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(72vh, 620px); background: #000; }
+  .center-vid img { cursor: zoom-in; }
   .vid { max-width: 420px; }
   .vid video { display: block; width: 100%; height: auto; background: #000; }
 
@@ -384,6 +392,104 @@
     .js .wipe::after { transform: scaleY(0); }
     .js .wipe img { transform: none; }
     .js .ch { transform: none; }
+  }
+
+  /* ---- case-study layout (Behance / Pledis-style) : YGX ---- */
+  .cs { background: #fff; color: #111; font-family: Helvetica, Arial, "Apple SD Gothic Neo", sans-serif; }
+  .cs-hero { width: 100%; aspect-ratio: 16 / 9; max-height: 100vh; overflow: hidden; background: #0B1A2A; }
+  .cs-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-text { display: grid; grid-template-columns: 170px minmax(0, 520px); justify-content: center; column-gap: 36px; padding: 0 24px; margin: clamp(48px,6vw,88px) 0 clamp(40px,5vw,64px); font-size: 13px; line-height: 1.75; letter-spacing: -.005em; }
+  .cs-text .cs-body { max-width: 560px; }
+  .cs-text h1, .cs-text h2 { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+  .cs-text h1 span { display: block; }
+  .cs-text p { margin: 0 0 1em; color: #222; }
+  .cs-points { list-style: none; margin: 1.4em 0 0; padding: 0; font-size: 12px; line-height: 1.9; color: #777; }
+  .cs-stack { padding: 0 clamp(12px,2vw,24px); display: grid; gap: clamp(8px,1vw,12px); border-top: 1px solid #bdbdbd; }
+  .cs-stack + .cs-stack { border-top: 0; margin-top: clamp(8px,1vw,12px); }
+  .cs-stack.line0 { border-top: 0; }
+  .cs-stack.edge { padding: 0; border-top: 0; }
+  .cs-row { display: grid; gap: clamp(8px,1vw,12px); align-items: start; }
+  .cs-row.c1 { grid-template-columns: minmax(0, 1fr); }
+  .cs-row.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-row.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-row.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cs-row.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cs-row.mid { align-items: center; }
+  .cs-done { width: min(1000px, 72vw); margin: 0 auto; }
+  .cs-done .cs-stack { padding: 0; }
+  .cs-row.sq .cs-fig img { aspect-ratio: 3 / 4; object-fit: cover; cursor: zoom-in; }
+  .cs-row.g20 { gap: 0.78125vw; } /* 2560px 캔버스 기준 20px */
+  .cs-fig { margin: 0; overflow: hidden; }
+  .cs-fig img, .cs-fig video { width: 100%; height: auto; display: block; }
+  .cs-fig.solo { grid-column: 1 / -1; width: min(520px, 100%); justify-self: center; }
+  .cs-fig.span2 { grid-column: span 2; }
+  .cs-panel { padding: clamp(12px,2vw,24px); display: grid; gap: clamp(8px,1vw,12px); }
+  .cs-panel.black { background: #000; }
+  .cs-panel.grey { background: #dcdcdc; }
+  .cs-panel.mist { background: #e4e6ee; }
+  .cs-legend { display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; margin: 8px 0 0 auto; width: min(260px, 100%); font-size: 11px; line-height: 1.6; color: #333; }
+  .cs-legend b { font-weight: 400; color: #888; }
+  .cs-phones { background: linear-gradient(to top, #e4e4e8 0%, #f3f3f5 50%, #ffffff 100%); overflow: hidden; padding: clamp(48px,7vw,110px) 0; margin: clamp(56px,8vw,110px) 0 0; }
+  .cs-phones-track { --g: clamp(20px,3vw,48px); display: flex; gap: var(--g); width: max-content; animation: csPhones 70s linear infinite; will-change: transform; }
+  .cs-phone { margin: 0; flex: 0 0 auto; width: clamp(200px, 22vw, 320px); }
+  .cs-phone img { width: 100%; height: auto; }
+  .cs-flow { overflow: hidden; margin: clamp(36px,5vw,72px) 0 0; padding: 0 0 clamp(8px,1vw,12px); }
+  .cs-flow-track { --g: clamp(6px,0.8vw,12px); display: flex; gap: var(--g); width: max-content; animation: csPhones 60s linear infinite; will-change: transform; }
+  .cs-flow-item { margin: 0; flex: 0 0 auto; width: clamp(110px, 12vw, 170px); }
+  .cs-flow-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; cursor: zoom-in; filter: grayscale(1); }
+  @keyframes csPhones { to { transform: translateX(calc(-50% - var(--g) / 2)); } }
+  @media (prefers-reduced-motion: reduce) { .cs-phones-track, .cs-flow-track { animation: none; overflow-x: auto; } .cs-phones { overflow-x: auto; } }
+  .cs-credits { background: #000; color: #fff; margin-top: clamp(56px,8vw,110px); padding: clamp(40px,6vw,80px) clamp(24px,4vw,48px) clamp(32px,4vw,48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; font-size: 11px; line-height: 1.8; }
+  .cs-credits h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; line-height: 1.5; }
+  .cs-credits dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 22px; }
+  .cs-credits dt { font-family: "Iowan Old Style", Georgia, serif; font-style: italic; color: rgba(255,255,255,.7); }
+  .cs-credits dd { margin: 0; }
+  .cs-credits .copy { align-self: end; text-align: right; color: rgba(255,255,255,.75); }
+  .cs-title { background: #000; color: #fff; text-align: center; padding: clamp(48px,8vw,100px) 24px; }
+  .cs-title h2 { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 700; letter-spacing: -.01em; }
+  .cs-title p { margin: 22px 0 0; font-size: 12px; color: rgba(255,255,255,.5); }
+  .cs-more { background: #181818; color: #fff; padding: clamp(28px,4vw,48px) clamp(24px,4vw,48px) clamp(40px,5vw,64px); }
+  .cs-more h4 { margin: 0 0 18px; font-size: 14px; font-weight: 700; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cs-more a { display: block; aspect-ratio: 4 / 3; background-size: cover; background-position: center; position: relative; }
+  .cs-more a span { position: absolute; left: 10px; bottom: 8px; font-size: 11px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .zr { background: #ececec; }
+  .zr .cs-row.g0 { gap: 0; }
+  .zr .cs-stack.edge { gap: 0; }
+  .zr-concept { padding: clamp(24px,4vw,56px) clamp(20px,5vw,80px) clamp(56px,8vw,110px); }
+  .zr-kws { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px,3vw,48px); max-width: 1280px; margin: 0 auto; }
+  .zr-kws.five { grid-template-columns: repeat(5, 1fr); }
+  .zr-items { padding-top: clamp(40px,6vw,90px); padding-bottom: clamp(40px,6vw,90px); }
+  .zr-kw { border-bottom: 1px solid #1a1a1a; padding-bottom: 22px; font-size: 11.5px; line-height: 1.7; color: #333; }
+  .zr-kw h3 { margin: 0 0 10px; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(15px,1.4vw,19px); font-weight: 600; color: #111; }
+  .zr-kw p { margin: 0 0 6px; }
+  .zr-kw .ko { font-weight: 700; color: #111; }
+  .zr-cap { margin: clamp(56px,8vw,110px) 0 0; text-align: center; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(13px,1.2vw,16px); line-height: 1.7; color: #222; }
+  .zr-pale { background: #dedede; padding: clamp(56px,9vw,140px) clamp(20px,5vw,80px); }
+  .zr-chain { list-style: none; margin: 0 auto; padding: 0; max-width: 1280px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: end; }
+  .zr-chain b { display: block; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(30px,5.6vw,92px); line-height: 1; letter-spacing: -.02em; font-weight: 700; color: #aaa; }
+  .zr-chain .last b { color: #151515; }
+  .zr-chain span { display: block; margin-top: 16px; font-size: 11px; color: #555; }
+  .zr-crop .cs-fig img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 45% 52%; cursor: zoom-in; }
+  .zr-split { display: grid; grid-template-columns: 1fr 1fr; }
+  .zr-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: clamp(32px,5vw,72px) clamp(16px,3vw,48px); }
+  .zr-panel.grey { background: #a9a9ae; }
+  .zr-panel.pale { background: #f4f4f4; }
+  .zr-panel video, .zr-panel img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 640px); }
+  .zr-panel img { cursor: zoom-in; }
+  .zr-panel small { font-size: 11px; color: #333; align-self: flex-start; }
+  .zr-credit { background: #ececec; text-align: center; padding: clamp(56px,9vw,130px) 24px; font-family: "Iowan Old Style", Georgia, serif; font-style: italic; font-size: 13px; line-height: 1.9; color: #555; }
+  .zr-credit p { max-width: 62ch; margin: 0 auto 36px; }
+  .zr-credit ul { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+  @media (max-width: 760px) { .zr-kws, .zr-kws.five { grid-template-columns: 1fr 1fr; } .zr-chain { grid-template-columns: 1fr 1fr; gap: 36px 20px; } .zr-split { grid-template-columns: 1fr; } .zr .cs-row.c2 { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) {
+    .cs-row.c3, .cs-row.c4, .cs-row.c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-hero { aspect-ratio: 4 / 5; }
+    .cs-done { width: calc(100% - 24px); }
+    .cs-text { grid-template-columns: 1fr; row-gap: 14px; }
+    .cs-credits { grid-template-columns: 1fr; }
+    .cs-credits .copy { text-align: left; }
+    .cs-more-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -480,7 +586,7 @@ const bk = (f) => "images/billboard-korea/" + f;
 
 const PROJECTS = [
   {
-    slug: "ygx", title: "YGX", category: "Internal Branding", year: "2022–2024", theme: "dark",
+    slug: "ygx", title: "YGX", category: "Internal Branding", year: "2022–2024", theme: "light", caseStudy: true,
     description: "YGX 콘텐츠제작팀 디자이너로 재직하며 내부 브랜딩, 아카데미 콘텐츠, 인테리어 사이니지, MD까지 브랜드 전반의 디자인을 담당했습니다.",
     credits: [{ role: "Role", name: "Designer, Content Production Team" }, { role: "Period", name: "2022.09 – 2024.05" }, { role: "Scope", name: "Design 80%" }],
     placeholderColor: "#0B1A2A",
@@ -497,62 +603,50 @@ const PROJECTS = [
       { title: "Interior", items: ["Interior Renewal", "Signage"] },
     ],
     sections: [
-      { layout: "sticky", title: "Namecard & Identity",
+      { layout: "sticky", textAfter: true, title: "Namecard & Identity",
         text: "내부 브랜딩의 출발점은 임직원이 매일 손에 쥐는 물건이었습니다. 로고 통합 프로젝트를 기반으로 명함과 출입카드, 문서 양식을 새 아이덴티티로 정리했고, 명함은 임직원용과 대표용 두 가지로 설계해 대표용에는 골드 컬러 포인트를 더해 위계를 나눴습니다. 출입카드는 YGX 로고와 서브 로고만 남겨 어떤 환경에서도 절제된 인상을 유지하도록 했습니다.",
         points: ["Namecard — Staff / CEO", "Entrance card", "Paper design", "Instagram · HP renewal"],
         images: [
-          { src: y("brand-card-staff.jpg") },
-          { src: y("brand-card-ceo.jpg") },
-          { src: y("brand-entrance-card.jpg") },
+          { src: y("branding-logo.jpg") },
+          { src: y("namecard.jpg") },
           { ph: "Logo unification", spec: "통합 전 → 후 정리 보드 · 1:1", ratio: "1 / 1" },
           { ph: "Instagram · HP renewal", spec: "계정 화면 + 홈페이지 목업 · 16:9", ratio: "16 / 9", span: 2 },
         ] },
       { layout: "gallery", title: "Academy Poster",
         text: "아카데미에서 진행하는 워크숍 컨셉에 맞춰 아티스트별 포스터를 디자인했습니다. 안무가의 이미지와 곡의 무드에 따라 타이포와 컬러 톤을 달리하되, 로고와 정보 배치는 통일해 아카데미 콘텐츠로서의 일관성을 유지했습니다. 인스타그램 스토리는 클래스 스케줄과 형태, 강사 이미지를 고려해 규격을 나누고 양옆 띠를 클래스 컬러로 지정해 한눈에 구분되도록 세팅했습니다. 이미지를 누르면 크게 볼 수 있습니다.",
         points: ["Workshop poster × 8", "Instagram story — class color system"],
-        images: [
-          { src: y("wp-shutdown.jpg") },
-          { src: y("wp-shoong.jpg") },
-          { src: y("wp-bonabona.jpg") },
-          { src: y("wp-somi.jpg") },
-          { src: y("wp-audrey.jpg") },
-          { src: y("wp-babymonster.jpg") },
-          { src: y("wp-holybang.jpg") },
-          { src: y("wp-babyzoo.jpg") },
-        ],
-        blocks: [
-          { type: "full", cls: "compact", images: [{ ph: "Instagram story set", spec: "Regular / Summer Kamp / Hard Training · 9:16 × 3 + 컬러 띠 시스템 · 16:9", ratio: "16 / 9" }] },
-        ] },
-      { layout: "grid", title: "Typography & Thumbnail",
+        images: [{ src: y("poster-board.jpg") }] },
+      { layout: "grid", title: "Typography & Thumbnail", video: y("typo-motion.mp4"),
         text: "태양 & 리사의 Shoong! 콘텐츠를 위해 레터링과 썸네일을 제작했습니다. 속도감을 표현하려고 글자를 기울이고 가로로 길게 늘인 형태로 설계했고, 같은 서체를 DEUKIE 댄스 튜토리얼 타이틀 등 시리즈 전반으로 확장했습니다. BOP, 리포먼스 비하인드 등 프로모션 썸네일도 함께 디자인했습니다.",
         points: ["Shoong! logotype", "Series title system", "YouTube thumbnail"],
-        blocks: [
-          { type: "full", images: [{ src: y("type-shoong.jpg") }] },
-          { type: "two", images: [{ src: y("type-deukie-light.jpg") }, { src: y("type-deukie-yellow.jpg") }] },
-          { type: "two", cls: "vcenter", images: [{ src: y("yt-bop.jpg") }, { src: y("yt-shoong.jpg") }, { src: y("yt-reformance.jpg"), span: 2 }] },
-        ] },
-      { layout: "models", title: "MD — HEIGHTS x YGX",
+        blocks: [{ type: "full", images: [{ src: y("typo-thumb.jpg") }] }] },
+      { layout: "gallery", title: "MD — HEIGHTS x YGX",
         text: "HEIGHTS와 협업해 YGX 굿즈 디자인을 진행하고 상품 개발까지 담당했습니다. 후디, 캡, 타월 등 상품 전반에 로고를 적용했고, 룩 컷에서는 어두운 배경 속에서 민트 톤 로고가 은은하게 드러나는 무드가 특징입니다.",
-        images: [
-          { src: y("md-portrait.jpg") },
-          { src: y("md-group.jpg") },
-          { src: y("md-silhouette.jpg") },
-          { src: y("md-hoodie.jpg") },
-          { src: y("md-cap.jpg") },
-          { src: y("md-towel.jpg") },
-        ] },
+        images: [{ src: y("md-board.jpg") }] },
       { layout: "space", title: "Interior & Signage",
-        text: "인테리어 리뉴얼과 함께 건물 외벽 사인, A·B 스튜디오 입구 사인, 층별·호실 안내 사이니지를 디자인했습니다. 공간 자체보다 그 위에 올라가는 그래픽, 즉 로고 월과 사인 타이포, 안내 체계를 중심으로 정리했습니다. 슬라이더를 움직여 공사 전과 후를 비교해 보세요.",
-        points: ["Building logo · A / B Studio entrance sign", "Floor directory · Direction · Room sign", "Studio logo wall"],
-        compare: { before: y("int-before-corridor.jpg"), after: y("int-after-corridor.jpg"), cap: "Corridor — before / after" },
-        images: [
-          { src: y("ext-a-studio.jpg") },
-          { src: y("ext-b-studio.jpg") },
-          { src: y("way-directory.jpg") },
-          { src: y("way-direction.jpg") },
-          { src: y("way-vocal.jpg") },
-          { src: y("int-logo-wall.jpg") },
-        ] },
+        text: "인테리어 리뉴얼과 함께 건물 외벽 사인, A·B 스튜디오 입구 사인, 층별·호실 안내 사이니지를 디자인했습니다. 공간 자체보다 그 위에 올라가는 그래픽, 즉 로고 월과 사인 타이포, 안내 체계를 중심으로 정리했습니다. 아래 현장 사진을 누르면 크게 볼 수 있습니다.",
+        board: y("int-board.jpg"),
+        images: ["int-7", "int-done-9942", "int-done-2421", "int-done-9943", "int-done-1436", "int-done-2422", "int-done-6987", "int-8"].map((n) => ({ src: y(`${n}.jpg`) })),
+        process: [1, 2, 3, 4, 5, 6, 9, 10, 11].map((n) => y(`int-${n}.jpg`)) },
+    ],
+  },
+  {
+    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "light", zeroStudy: true,
+    description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
+    credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
+    placeholderColor: "#0E1012",
+    thumb: zr("thumb.jpg"),
+    hero: zr("key-wide.jpg"),
+    heroMobile: zr("hero-m.jpg"),
+    heroPos: "50% 50%", heroPosMobile: "50% 50%",
+    band: ["ZERO", "Key Visual", "Poster", "Motion"],
+    statement: "요요처럼 가볍게 떠돌던 자만을 0으로 되돌리고, 초심을 되찾습니다.",
+    intro: "ZERO는 YESASYO의 'YO'에서 출발해 요요를 모티프로 제작한 개인 프로젝트입니다. 요요의 가벼움, 천방지축, 자유분방함, 장난스러움을 '자만'에 빗대어, 이를 타파하고 초심으로 돌아가자는 의미를 담아 제목을 ZERO로 지었습니다. 가시 달린 크롬 요요를 중심 오브젝트로 키 비주얼, 포스터, 모션, 패키지까지 하나의 세계관으로 이어지도록 구성했습니다.",
+    keywords: [
+      { en: "Lightness", ko: "가벼움", d: "쉽게 떠오르고 쉽게 들뜨는 마음. 요요가 허공에서 가볍게 오르내리듯 들떠 있던 상태입니다." },
+      { en: "Reckless", ko: "천방지축", d: "멈출 줄 모르고 내달리는 태도. 방향 없이 흔들리는 줄 끝의 요요처럼 거침없던 시간입니다." },
+      { en: "Free-spirited", ko: "자유분방", d: "거리낌 없이 제멋대로인 자유. 누구에게도 매이지 않던 자신만만함을 뜻합니다." },
+      { en: "Playful", ko: "장난스러움", d: "진지함 없이 가지고 노는 장난감. 모든 것을 놀이처럼 여기던 가벼운 마음입니다." },
     ],
   },
   {
@@ -586,27 +680,6 @@ const PROJECTS = [
         text: "크롬으로 만든 마크를 돌, 가루, 이미지, 패턴 등 질감이 다른 소재에 새기고 입히며 확장했습니다. 같은 형태가 소재에 따라 단단하게, 부드럽게, 날카롭게 읽히는 과정을 기록한 실험입니다. 이미지를 누르면 크게 볼 수 있습니다.",
         points: ["Fire & Water", "Stone · Powder", "Twinkle · Pattern"],
         images: [{ src: ys("logo-02.jpg") }, { src: ys("logo-04.jpg") }, { src: ys("logo-05.jpg") }, { src: ys("logo-06.jpg") }] },
-    ],
-  },
-  {
-    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "dark",
-    description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
-    credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
-    placeholderColor: "#0E1012",
-    thumb: zr("thumb.jpg"),
-    hero: zr("key-wide.jpg"),
-    heroMobile: zr("hero-m.jpg"),
-    heroPos: "50% 50%", heroPosMobile: "50% 50%",
-    band: ["ZERO", "Key Visual", "Poster", "Motion"],
-    statement: "비어 있음에서 시작된 하나의 오브젝트, 크롬 요요.",
-    intro: "ZERO는 가시 달린 크롬 요요를 중심 오브젝트로 한 개인 비주얼 프로젝트입니다. 황량한 들판에 매달린 요요와 인물을 담은 와이드 키 비주얼, 오브젝트를 가까이에서 보여주는 세로 포스터, 그리고 요요가 움직이는 모션까지 하나의 톤으로 이어지도록 구성했습니다.",
-    sections: [
-      { layout: "pair", title: "Poster & Motion",
-        text: "체인과 보석이 박힌 크롬 요요를 클로즈업한 세로 포스터와, 같은 오브젝트가 움직이는 모션입니다. 흐릿한 은빛 배경 위에서 질감과 광택이 가장 먼저 읽히도록 했습니다.",
-        image: zr("poster.jpg"), video: zr("motion.mp4"), poster: zr("poster.jpg") },
-      { layout: "grid", title: "Key Visual",
-        text: "고목과 들판 위에 매달린 요요, 그리고 인물의 옆모습을 한 프레임에 담은 와이드 키 비주얼입니다. 우측 하단의 ZERO 로고 레터링이 프로젝트의 이름을 각인합니다.",
-        blocks: [{ type: "full", images: [{ src: zr("key-wide.jpg") }] }] },
     ],
   },
   {
@@ -768,8 +841,11 @@ const LAYOUTS = {
   pair(s, i, p) {
     return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="pair"><figure class="fig rv"><img loading="lazy" decoding="async" data-lb src="${s.image}" alt="${esc(p.title + " — poster")}"></figure><div class="rv"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></div></div></section>`;
   },
+  naming(s, i, p) {
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<ol class="nm rv">${s.steps.map((t, k) => `<li class="${k === s.steps.length - 1 ? "last" : ""}"><b class="font-helvetica">${esc(t.k)}</b><span>${esc(t.d)}</span></li>`).join("")}</ol></section>`;
+  },
   center(s, i, p) {
-    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="center-vid rv"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></div></section>`;
+    return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="center-vid rv">${s.video ? `<video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video>` : `<img loading="lazy" decoding="async" data-lb src="${s.image}" alt="${esc(p.title + " — " + s.title)}">`}</div></section>`;
   },
   video(s, i, p) {
     return `<section class="sec" id="s${i + 1}">${head(s, i, true)}<div class="vid rv"><video src="${s.video}" poster="${s.poster}" controls muted loop playsinline preload="metadata"></video></div></section>`;
@@ -832,6 +908,65 @@ function renderArchive() {
     </a>`).join("");
 }
 
+
+/* ---------- Behance / Pledis-style case layout (used when project.caseStudy) ---------- */
+function renderCase(p, nextHtml) {
+  const img = (it, cls = "", i = 0) => it.ph ? "" : `<figure class="cs-fig rv ${cls}" style="--d:${(i * 0.06).toFixed(2)}s"><img loading="lazy" decoding="async" data-lb src="${it.src}" alt="${esc(p.title)}"></figure>`;
+  const row = (items, cols, cls = "") => { const h = items.map((it, i) => it.html || img(it, it.cls || "", i)).join(""); return h.trim() ? `<div class="cs-row c${cols} ${cls}">${h}</div>` : ""; };
+  const text = (s) => `<div class="cs-text rv"><h2>${esc(s.title)}</h2><div class="cs-body"><p>${esc(s.text)}</p></div></div>`;
+  const cmp = (c) => ({ html: `<figure class="cs-fig rv"><div class="cmp" data-cmp><img class="cmp-after" src="${c.after}" alt="${esc(c.cap)} — after" loading="lazy" decoding="async"><img class="cmp-before" src="${c.before}" alt="${esc(c.cap)} — before" loading="lazy" decoding="async"><span class="cmp-tag b">BEFORE</span><span class="cmp-tag a">AFTER</span><span class="cmp-handle"></span><input type="range" min="0" max="100" value="50" aria-label="${esc(c.cap)}"></div></figure>` });
+  const stack = (inner, cls = "") => inner.trim() ? `<div class="cs-stack ${cls}">${inner}</div>` : "";
+  const panel = (inner, tone) => `<div class="cs-panel ${tone}">${inner}</div>`;
+  const media = {
+    sticky(s) { return stack(row(s.images, 1, "g20"), "edge"); },
+    gallery(s) { return stack(row(s.images, 1), "edge"); },
+    grid(s) { const [full, two, yt] = s.blocks;
+      const vid = s.video ? `<div class="cs-row c1"><figure class="cs-fig rv"><video src="${s.video}" autoplay muted loop playsinline preload="auto"></video></figure></div>` : "";
+      return stack(vid + row(full.images, 1) + (two ? row(two.images, 2) : "") + (yt ? row(yt.images, 2, "mid") : ""), "edge"); },
+    models(s) { const im = s.images;
+      const legend = `<div class="cs-legend"><b>[1]</b><span>Look cut</span><b>[2]</b><span>Hoodie</span><b>[3]</b><span>Cap</span><b>[4]</b><span>Towel</span></div>`;
+      return stack(panel(row(im.slice(0, 3), 3) + row(im.slice(3, 6), 3) + legend, "mist")); },
+    space(s) {
+      const list = s.process.concat(s.process).map((src) => `<figure class="cs-flow-item"><img loading="lazy" decoding="async" data-lb src="${src}" alt="${esc(p.title)} process"></figure>`).join("");
+      return stack(row([{ src: s.board }], 1), "edge") + `<div class="cs-done">${stack(row(s.images, 4, "sq g20"))}</div>` + `<div class="cs-flow" aria-label="Interior process"><div class="cs-flow-track">${list}</div></div>`; },
+  };
+  const igs = Array.from({ length: 9 }, (_, k) => y(`ig-${k + 1}.png`));
+  const phoneList = igs.concat(igs).map((src) => `<figure class="cs-phone"><img loading="lazy" decoding="async" src="${src}" alt="${esc(p.title)} Instagram"></figure>`).join("");
+  const phones = `<div class="cs-phones" aria-label="YGX Instagram contents"><div class="cs-phones-track">${phoneList}</div></div>`;
+  const head = `<section class="cs-hero"><img src="${p.hero}" alt="${esc(p.title)}"></section>
+    <div class="cs-text rv"><h1><span>YGX Entertainment</span><span>Internal Branding</span></h1><div class="cs-body"><p>${esc(p.statement)}</p><p>${esc(p.intro)}</p></div></div>`;
+  const body = p.sections.map((s, i) => `<section id="s${i + 1}">${s.textAfter ? media[s.layout](s) + text(s) : text(s) + media[s.layout](s)}${i === 0 ? phones : ""}</section>`).join("");
+  const credits = `<div class="cs-credits">
+    <div><h3>YGX Entertainment<br>Content Production Team</h3><dl><dt>Role</dt><dd>${esc(p.credits[0].name)}</dd><dt>Period</dt><dd>${esc(p.credits[1].name)}</dd><dt>Scope</dt><dd>${esc(p.credits[2].name)}</dd></dl></div>
+    <div><h3>Project</h3><dl><dt>Branding</dt><dd>Namecard · Entrance card · Paper</dd><dt>Contents</dt><dd>Poster · Typography · Thumbnail</dd><dt>MD</dt><dd>HEIGHTS x YGX</dd><dt>Interior</dt><dd>Signage</dd></dl></div>
+    <div class="copy">Copyright © 2026 YESASYO. All rights reserved.</div></div>
+    <div class="cs-title"><h2>YGX Internal Branding</h2><p>${esc(p.credits[1].name)}</p></div>
+    <div class="cs-more"><h4>More projects</h4><div class="cs-more-grid">${PROJECTS.filter((q) => q.slug !== p.slug).slice(0, 3).map((q) => `<a href="#/project/${q.slug}" style="${bg(q, "thumb")}"><span>${esc(q.title)}</span></a>`).join("")}</div></div>`;
+  return `<div class="cs">${head}${body}${credits}</div>${nextHtml}`;
+}
+
+function renderZero(p, nextHtml) {
+  const im = (src, alt, cls = "") => `<figure class="cs-fig rv ${cls}"><img loading="lazy" decoding="async" data-lb src="${src}" alt="${esc(p.title + " — " + alt)}"></figure>`;
+  const row = (arr, cols) => `<div class="cs-stack edge"><div class="cs-row c${cols} g0">${arr.map(([src, alt]) => im(src, alt)).join("")}</div></div>`;
+  const kw = p.keywords.map((k, i) => `<div class="zr-kw rv" style="--d:${i * 0.08}s"><h3>${String.fromCharCode(65 + i)}. ${esc(k.en)}</h3><p class="ko">${esc(k.ko)}</p><p>${esc(k.d)}</p></div>`).join("");
+  const steps = [["YO", "YESASYO의 YO"], ["YOYO", "모티프가 된 요요"], ["EGO", "가볍게 들뜬 자만"], ["ZERO", "비우고 되찾는 초심"]];
+  const chain = steps.map(([k, d], i) => `<li class="${i === 3 ? "last" : ""}"><b>${k}</b><span>Fig ${i + 1}. ${esc(d)}</span></li>`).join("");
+  const nameSec = `<section class="zr-pale"><ol class="zr-chain rv">${chain}</ol></section>`;
+  const move = `<section class="zr-split"><div class="zr-panel grey rv"><video src="${zr("motion.mp4")}" poster="${zr("poster.jpg")}" autoplay muted loop playsinline preload="auto"></video><small>Fig 5. Motion</small></div><div class="zr-panel pale rv"><img loading="lazy" decoding="async" data-lb src="${zr("poster.jpg")}" alt="${esc(p.title)} — poster"><small>Fig 6. Poster</small></div></section>`;
+  const credits = `<div class="zr-credit"><p>${esc(p.intro)}</p><ul><li>Personal Project : ZERO</li><li>Concept · Art Direction : YESASYO</li><li>Key Visual · Poster · Motion · Package</li></ul></div>
+    <div class="cs-title"><h2>ZERO</h2><p>${esc(p.year)}</p></div>
+    <div class="cs-more"><h4>More projects</h4><div class="cs-more-grid">${PROJECTS.filter((q) => q.slug !== p.slug).slice(0, 3).map((q) => `<a href="#/project/${q.slug}" style="${bg(q, "thumb")}"><span>${esc(q.title)}</span></a>`).join("")}</div></div>`;
+  return `<div class="cs zr">
+    <section class="cs-hero"><img src="${p.hero}" alt="${esc(p.title)}"></section>
+    <div class="cs-text rv"><h1><span>ZERO</span><span>Personal Project</span></h1><div class="cs-body"><p>${esc(p.statement)}</p></div></div>
+    <section class="zr-concept"><div class="zr-kws">${kw}</div><p class="zr-cap rv">ZERO는 YESASYO의 'YO'에서 출발해 요요를 모티프로 제작한 개인 프로젝트입니다.<br>요요의 가벼움, 천방지축, 자유분방함, 장난스러움을 '자만'에 빗대어,<br>이를 타파하고 초심으로 돌아가자는 의미를 담아 ZERO라 이름 지었습니다.</p></section>
+    ${nameSec}${move}
+    ${row([[zr("room-wide.jpg"), "character"]], 1)}${row([[zr("look-up.jpg"), "look up"], [zr("eyes.jpg"), "eyes"]], 2)}
+    ${row([[zr("eye-close.jpg"), "eye close-up"], [zr("pendant.jpg"), "pendant"]], 2)}${row([[zr("room-portrait.jpg"), "room"], [zr("street.jpg"), "street"]], 2)}
+    <div class="cs-stack edge zr-crop"><div class="cs-row c1">${im(zr("case.jpg"), "metal case")}</div></div>
+    <section class="zr-concept zr-items"><div class="zr-kws five">${[["Spike Yo-yo Keyring", "가시 요요 + 원석 키링"], ["Yo-yo Manual", "요요 사용법"], ["CD", "앨범 CD"], ["Photocard", "포토카드"], ["Sticker", "스티커"]].map(([en, ko], i) => `<div class="zr-kw rv" style="--d:${i * 0.06}s"><h3>${pad2(i + 1)}. ${en}</h3><p class="ko">${ko}</p></div>`).join("")}</div></section>
+    ${credits}</div>${nextHtml}`;
+}
 function renderProject(slug) {
   const idx = PROJECTS.findIndex((proj) => proj.slug === slug);
   const el = document.getElementById("project-body");
@@ -855,7 +990,7 @@ function renderProject(slug) {
   const sections = (p.sections || []).map((s, i) => LAYOUTS[s.layout](s, i, p)).join("");
   const nextHtml = `<a href="#/project/${next.slug}" class="next"><small>Next project</small><strong>${esc(next.title)}</strong><i>→</i></a>
     <div class="project-foot"><a href="#/archive">← Archive</a><a href="#/">All projects</a></div>`;
-  el.innerHTML = hero + band + ov + scope + sections + nextHtml;
+  el.innerHTML = p.zeroStudy ? renderZero(p, nextHtml) : p.caseStudy ? renderCase(p, nextHtml) : hero + band + ov + scope + sections + nextHtml;
   return p;
 }
 
