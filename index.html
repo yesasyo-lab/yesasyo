@@ -456,20 +456,6 @@
   .zr { background: #ececec; }
   .zr .cs-row.g0 { gap: 0; }
   .zr .cs-stack.edge { gap: 0; }
-  .zr-concept { padding: clamp(24px,4vw,56px) clamp(20px,5vw,80px) clamp(56px,8vw,110px); }
-  .zr-kws { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px,3vw,48px); max-width: 1280px; margin: 0 auto; }
-  .zr-kws.five { grid-template-columns: repeat(5, 1fr); }
-  .zr-items { padding-top: clamp(40px,6vw,90px); padding-bottom: clamp(40px,6vw,90px); }
-  .zr-kw { border-bottom: 1px solid #1a1a1a; padding-bottom: 22px; font-size: 11.5px; line-height: 1.7; color: #333; }
-  .zr-kw h3 { margin: 0 0 10px; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(15px,1.4vw,19px); font-weight: 600; color: #111; }
-  .zr-kw p { margin: 0 0 6px; }
-  .zr-kw .ko { font-weight: 700; color: #111; }
-  .zr-cap { margin: clamp(56px,8vw,110px) 0 0; text-align: center; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(13px,1.2vw,16px); line-height: 1.7; color: #222; }
-  .zr-pale { background: #dedede; padding: clamp(56px,9vw,140px) clamp(20px,5vw,80px); }
-  .zr-chain { list-style: none; margin: 0 auto; padding: 0; max-width: 1280px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: end; }
-  .zr-chain b { display: block; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(30px,5.6vw,92px); line-height: 1; letter-spacing: -.02em; font-weight: 700; color: #aaa; }
-  .zr-chain .last b { color: #151515; }
-  .zr-chain span { display: block; margin-top: 16px; font-size: 11px; color: #555; }
   .zr-crop .cs-fig img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 45% 52%; cursor: zoom-in; }
   .zr-split { display: grid; grid-template-columns: 1fr 1fr; }
   .zr-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: clamp(32px,5vw,72px) clamp(16px,3vw,48px); }
@@ -478,10 +464,55 @@
   .zr-panel video, .zr-panel img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 640px); }
   .zr-panel img { cursor: zoom-in; }
   .zr-panel small { font-size: 11px; color: #333; align-self: flex-start; }
-  .zr-credit { background: #ececec; text-align: center; padding: clamp(56px,9vw,130px) 24px; font-family: "Iowan Old Style", Georgia, serif; font-style: italic; font-size: 13px; line-height: 1.9; color: #555; }
-  .zr-credit p { max-width: 62ch; margin: 0 auto 36px; }
-  .zr-credit ul { list-style: none; margin: 0; padding: 0; font-size: 12px; }
-  @media (max-width: 760px) { .zr-kws, .zr-kws.five { grid-template-columns: 1fr 1fr; } .zr-chain { grid-template-columns: 1fr 1fr; gap: 36px 20px; } .zr-split { grid-template-columns: 1fr; } .zr .cs-row.c2 { grid-template-columns: 1fr; } }
+  /* ---- slide-deck layout (HuskyFox-style): credit / note / chapter / diagram / words / end ---- */
+  .hf { padding: clamp(48px,8vw,130px) clamp(20px,5vw,80px); font-size: clamp(11px, .85vw, 13px); line-height: 1.9; letter-spacing: -.005em; text-align: center; }
+  .hf h1, .hf h2, .hf h3 { margin: 0; font-weight: 800; }
+  .hf p { margin: 0 0 .9em; }
+  .hf-white { background: #fff; color: #111; }
+  .hf-black { background: #000; color: #fff; }
+  .hf-credit { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .hf-credit h1 { font-size: clamp(20px, 2.6vw, 38px); letter-spacing: -.01em; }
+  .hf-credit h2 { font-size: clamp(11px, 1vw, 14px); margin: 4px 0 clamp(28px,4vw,56px); }
+  .hf-credit dl { margin: 0 0 1.5em; }
+  .hf-credit dt { font-weight: 800; }
+  .hf-credit dd { margin: 0; }
+  .hf-note > div { max-width: 640px; margin: 0 auto; }
+  .hf-note h2 { font-size: inherit; margin-bottom: 1em; }
+  .hf-note.hf-white { padding-block: clamp(56px,9vw,150px); }
+  .hf-chapter { padding-block: clamp(40px,7vw,100px); }
+  .hf-chapter h2 { font-size: inherit; }
+  .hf-diagram { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: clamp(32px,5vw,72px); }
+  .hf-diagram h2 { font-size: inherit; margin-bottom: .6em; }
+  .hf-diagram p { max-width: 640px; margin: 0 auto; }
+  .hf-diagram ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-start; gap: clamp(24px,5vw,80px); }
+  .hf-diagram li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .hf-diagram li + li::before { content: "→"; position: absolute; left: calc(clamp(24px,5vw,80px) / -2 - .5em); top: .55em; font-size: clamp(14px,1.4vw,20px); color: #888; }
+  .hf-diagram li b { border: 1px solid #888; padding: .5em 1.1em; font-size: clamp(14px, 1.7vw, 26px); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .hf-diagram li:last-child b { background: #111; color: #fff; border-color: #111; }
+  .hf-diagram li span { font-size: clamp(10px,.75vw,12px); font-weight: 700; }
+  .hf-words { aspect-ratio: 16 / 9; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px,5vw,80px); text-align: left; }
+  .hf-w-l { display: grid; gap: clamp(14px,2vw,28px); justify-items: center; text-align: center; }
+  .hf-w-l h3 { font-size: clamp(14px,1.4vw,22px); }
+  .hf-w-l p { margin: 4px auto 0; max-width: 34ch; font-size: clamp(10px,.75vw,12px); color: rgba(255,255,255,.6); }
+  .hf-w-r { text-align: center; font-size: clamp(20px, 3vw, 46px); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+  .hf-w-r small { display: block; font-size: clamp(10px,.75vw,12px); letter-spacing: 0; margin-bottom: 1.4em; color: rgba(255,255,255,.6); }
+  .hf-motion { padding: 0; }
+  .hf-motion video { display: block; width: auto; max-width: 100%; max-height: 90vh; margin: 0 auto; }
+  .hf-list h2 { font-size: inherit; margin-bottom: 2em; }
+  .hf-list > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px,3vw,40px); max-width: 1100px; margin: 0 auto; }
+  .hf-list b { display: block; font-weight: 800; }
+  .hf-list span { display: block; color: #666; }
+  .hf-end { text-align: left; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px,3vw,44px); font-size: clamp(10px,.8vw,12px); line-height: 1.7; }
+  .hf-end-mark { font-size: clamp(16px,2vw,28px); font-weight: 800; }
+  .hf-end h2 { font-size: inherit; margin-bottom: 1.4em; }
+  .hf-end dl { margin: 0 0 1.2em; }
+  .hf-end dt { font-weight: 700; }
+  .hf-end dd { margin: 0; }
+  .hf-end-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: rgba(255,255,255,.75); }
+  .hf-rows .cs-fig img { cursor: zoom-in; }
+  .hf-black + .hf-black { border-top: 1px solid rgba(255,255,255,.16); }
+  @media (max-width: 760px) { .hf-credit, .hf-diagram, .hf-words, .hf-end { aspect-ratio: auto; } .hf-diagram ol { flex-direction: column; align-items: center; } .hf-diagram li + li::before { content: "↓"; left: 50%; top: -26px; transform: translateX(-50%); } .hf-words { grid-template-columns: 1fr; } .hf-list > div { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .zr-split { grid-template-columns: 1fr; } .zr .cs-row.c2 { grid-template-columns: 1fr; } }
   @media (max-width: 767px) {
     .cs-row.c3, .cs-row.c4, .cs-row.c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cs-hero { aspect-ratio: 4 / 5; }
@@ -631,7 +662,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "light", zeroStudy: true,
+    slug: "zero", title: "ZERO", category: "Personal Project", year: "2026", theme: "light",
     description: "가시 달린 크롬 요요를 모티프로 한 개인 비주얼 프로젝트. 키 비주얼과 포스터, 모션으로 하나의 세계관을 만들었습니다.",
     credits: [{ role: "Format", name: "Key visual · Poster · Motion" }],
     placeholderColor: "#0E1012",
@@ -640,6 +671,24 @@ const PROJECTS = [
     heroMobile: zr("hero-m.jpg"),
     heroPos: "50% 50%", heroPosMobile: "50% 50%",
     band: ["ZERO", "Key Visual", "Poster", "Motion"],
+    slides: [
+      { t: "credit", title: "ZERO", sub: "PERSONAL PROJECT", groups: [["PROJECT OWNER", ["YESASYO"]], ["CONCEPT · ART DIRECTION", ["YESASYO"]], ["FORMAT", ["Key visual", "Poster", "Motion", "Package"]], ["YEAR", ["2026"]]] },
+      { t: "note", tone: "white", label: "OVERVIEW", text: ["ZERO는 YESASYO의 'YO'에서 출발해 요요를 모티프로 제작한 개인 프로젝트입니다.", "가시 달린 크롬 요요를 중심 오브젝트로 키 비주얼, 포스터, 모션, 패키지까지 하나의 세계관으로 이어지도록 구성했습니다."] },
+      { t: "pair", video: zr("motion.mp4"), poster: zr("poster.jpg"), cap: ["Motion", "Poster"] },
+      { t: "words", label: "KEYWORD", words: ["LIGHTNESS", "RECKLESS", "FREE-SPIRITED", "PLAYFUL"], items: "keywords" },
+      { t: "diagram", label: "PROJECT NAME", text: "요요의 가벼움을 '자만'에 빗대어, 이를 타파하고 초심으로 돌아가자는 의미를 담아 ZERO라 이름 지었습니다.", steps: [["YO", "YESASYO의 YO"], ["YOYO", "모티프가 된 요요"], ["EGO", "가볍게 들뜬 자만"], ["ZERO", "비우고 되찾는 초심"]] },
+      { t: "note", tone: "black", label: "DESIGN CONCEPT", text: ["요요처럼 가볍게 떠돌던 자만을 0으로 되돌리고, 초심을 되찾습니다."] },
+      { t: "chapter", label: "KEY VISUAL" },
+      { t: "rows", cols: 1, imgs: [[zr("room-wide.jpg"), "character"]] },
+      { t: "rows", cols: 2, imgs: [[zr("look-up.jpg"), "look up"], [zr("eyes.jpg"), "eyes"]] },
+      { t: "rows", cols: 2, imgs: [[zr("eye-close.jpg"), "eye close-up"], [zr("pendant.jpg"), "pendant"]] },
+      { t: "rows", cols: 2, imgs: [[zr("room-portrait.jpg"), "room"], [zr("street.jpg"), "street"]] },
+      { t: "chapter", label: "PACKAGE" },
+      { t: "rows", cols: 1, crop: true, imgs: [[zr("case.jpg"), "metal case"]] },
+      { t: "rows", cols: 1, imgs: [[zr("box.jpg"), "package box"]] },
+      { t: "list", label: "PACKAGE ITEMS", items: [["Spike Yo-yo Keyring", "가시 요요 + 원석 키링"], ["Yo-yo Manual", "요요 사용법"], ["CD", "앨범 CD"], ["Photocard", "포토카드"], ["Sticker", "스티커"]] },
+      { t: "end", title: "ZERO Personal Project", groups: [["Concept · Art Direction", "YESASYO"], ["Format", "Key visual · Poster · Motion · Package"], ["Year", "2026"]] },
+    ],
     statement: "요요처럼 가볍게 떠돌던 자만을 0으로 되돌리고, 초심을 되찾습니다.",
     intro: "ZERO는 YESASYO의 'YO'에서 출발해 요요를 모티프로 제작한 개인 프로젝트입니다. 요요의 가벼움, 천방지축, 자유분방함, 장난스러움을 '자만'에 빗대어, 이를 타파하고 초심으로 돌아가자는 의미를 담아 제목을 ZERO로 지었습니다. 가시 달린 크롬 요요를 중심 오브젝트로 키 비주얼, 포스터, 모션, 패키지까지 하나의 세계관으로 이어지도록 구성했습니다.",
     keywords: [
@@ -650,7 +699,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: "yesasyo", title: "YESASYO", category: "Personal Branding", year: "Ongoing", theme: "dark",
+    slug: "yesasyo", title: "YESASYO", category: "Personal Branding", year: "Ongoing", theme: "light",
     description: "디자이너 윤소연의 정체성을 하나의 마크로 풀어낸 개인 브랜드. 'Yes as Yo' 슬로건에서 출발해 로고, 컬러, 응용, 모션까지 직접 설계했습니다.",
     credits: [{ role: "Type", name: "Personal identity" }, { role: "Scope", name: "Logo · Identity · Motion" }],
     placeholderColor: "#0E0E10",
@@ -660,26 +709,23 @@ const PROJECTS = [
     heroPos: "50% 50%", heroPosMobile: "50% 40%",
     statement: "나라는 사람의 정체성을 하나의 마크로 풀어냈습니다.",
     intro: "YESASYO는 디자이너 윤소연의 정체성을 풀어낸 개인 브랜드 프로젝트입니다. 'Yes as Yo' — 무엇이든 긍정하고 즐겁게 받아들이겠다는 태도를 초승달, 눈, 날카로운 꼬리가 겹쳐진 하나의 마크로 만들었습니다. 로고 마크를 기준으로 컬러와 레이아웃, 명함과 아이콘 같은 응용물을 정리하고, 다양한 소재와 모션으로 확장하며 브랜드의 세계관을 쌓아가고 있습니다.",
-    sections: [
-      { layout: "center", title: "Motion",
-        text: "마크가 살아 움직이는 모션입니다.",
-        video: ys("motion.mp4"), poster: ys("logo-01.jpg") },
-      { layout: "sticky", title: "Concept",
-        text: "'Yes as Yo'는 무엇이든 긍정하고 즐겁게 받아들이겠다는 태도를 담은 슬로건입니다. 이 태도를 하나의 얼굴로 만든 것이 로고 마크입니다. 초승달과 눈, 위로 뻗은 뾰족한 날개와 아래로 모이는 실루엣이 겹쳐진 형태로, 보는 각도와 소재에 따라 전혀 다른 표정을 갖도록 설계했습니다.",
-        points: ["Slogan — Yes as Yo", "Mark — Crescent · Eye · Sharp silhouette", "Chrome form → Material extension"],
-        images: [{ src: ys("logo-01.jpg") }, { src: ys("logo-03.jpg") }] },
-      { layout: "grid", title: "Brand Identity",
-        text: "마크를 중심으로 한 아이덴티티 시스템입니다. 마크의 구조를 정리하고, 가로형과 세로형 로고 락업, 블랙·그레이·미스트·골드의 컬러, 그리고 명함과 앱 아이콘 같은 응용까지 한 세트로 설계했습니다. 컬러는 로고의 그레이와 대표 이미지의 눈동자에서 가져왔습니다. 이미지를 누르면 크게 볼 수 있습니다.",
-        points: ["Logo mark & anatomy", "Lockup — Horizontal / Stacked", "Color — Black · Mark Gray · Mist · Eye Gold", "Applications — Namecard · Icon"],
-        blocks: [
-          { type: "full", images: [{ src: ys("brand-01.jpg") }] },
-          { type: "two", images: [{ src: ys("brand-02.jpg") }, { src: ys("brand-03.jpg") }] },
-          { type: "two", images: [{ src: ys("brand-04.jpg") }, { src: ys("brand-05.jpg") }] },
-        ] },
-      { layout: "gallery", title: "Material Study",
-        text: "크롬으로 만든 마크를 돌, 가루, 이미지, 패턴 등 질감이 다른 소재에 새기고 입히며 확장했습니다. 같은 형태가 소재에 따라 단단하게, 부드럽게, 날카롭게 읽히는 과정을 기록한 실험입니다. 이미지를 누르면 크게 볼 수 있습니다.",
-        points: ["Fire & Water", "Stone · Powder", "Twinkle · Pattern"],
-        images: [{ src: ys("logo-02.jpg") }, { src: ys("logo-04.jpg") }, { src: ys("logo-05.jpg") }, { src: ys("logo-06.jpg") }] },
+    slides: [
+      { t: "credit", title: "YESASYO", sub: "PERSONAL BRAND IDENTITY", groups: [["PROJECT OWNER", ["YESASYO"]], ["CREATIVE DIRECTION", ["YESASYO"]], ["BRAND DESIGN", ["Logo Design - YESASYO", "Identity Design - YESASYO", "Motion Design - YESASYO"]]] },
+      { t: "note", tone: "white", label: "OVERVIEW", text: ["YESASYO는 디자이너 윤소연의 정체성을 풀어낸 개인 브랜드 프로젝트입니다.", "'Yes as Yo' — 무엇이든 긍정하고 즐겁게 받아들이겠다는 태도를 초승달, 눈, 날카로운 꼬리가 겹쳐진 하나의 마크로 만들었습니다."] },
+      { t: "diagram", label: "BRAND NAME", text: "슬로건 'Yes as Yo'를 하나로 이어 붙여 YESASYO라는 이름이 되었습니다.", steps: [["YES AS YO", "SLOGAN"], ["YES·AS·YO", "COMBINE"], ["YESASYO", "BRAND NAME"]], flow: true },
+      { t: "note", tone: "black", label: "DESIGN CONCEPT", text: ["로고 마크는 초승달과 눈, 위로 뻗은 뾰족한 날개와 아래로 모이는 실루엣이 겹쳐진 형태입니다.", "보는 각도와 소재에 따라 전혀 다른 표정을 갖도록 설계했습니다."] },
+      { t: "motion", video: ys("motion.mp4"), poster: ys("logo-01.jpg") },
+      { t: "chapter", label: "LOGO MARK" },
+      { t: "rows", cols: 1, imgs: [[ys("brand-01.jpg"), "logo mark"]] },
+      { t: "rows", cols: 2, imgs: [[ys("brand-02.jpg"), "mark anatomy"], [ys("brand-03.jpg"), "lockup"]] },
+      { t: "chapter", label: "COLOR" },
+      { t: "rows", cols: 1, imgs: [[ys("brand-04.jpg"), "color — Black · Mark Gray · Mist · Eye Gold"]] },
+      { t: "chapter", label: "APPLICATIONS" },
+      { t: "rows", cols: 1, imgs: [[ys("brand-05.jpg"), "applications — namecard · icon"]] },
+      { t: "chapter", label: "MATERIAL STUDY" },
+      { t: "rows", cols: 3, imgs: [[ys("logo-01.jpg"), "chrome"], [ys("logo-02.jpg"), "fire & water"], [ys("logo-03.jpg"), "stone"]] },
+      { t: "rows", cols: 3, imgs: [[ys("logo-04.jpg"), "powder"], [ys("logo-05.jpg"), "twinkle"], [ys("logo-06.jpg"), "pattern"]] },
+      { t: "end", title: "YESASYO Brand Identity", groups: [["Slogan", "Yes as Yo"], ["Scope", "Logo · Identity · Motion"], ["Color", "Black · Mark Gray · Mist · Eye Gold"]] },
     ],
   },
   {
@@ -945,27 +991,24 @@ function renderCase(p, nextHtml) {
   return `<div class="cs">${head}${body}${credits}</div>${nextHtml}`;
 }
 
-function renderZero(p, nextHtml) {
-  const im = (src, alt, cls = "") => `<figure class="cs-fig rv ${cls}"><img loading="lazy" decoding="async" data-lb src="${src}" alt="${esc(p.title + " — " + alt)}"></figure>`;
-  const row = (arr, cols) => `<div class="cs-stack edge"><div class="cs-row c${cols} g0">${arr.map(([src, alt]) => im(src, alt)).join("")}</div></div>`;
-  const kw = p.keywords.map((k, i) => `<div class="zr-kw rv" style="--d:${i * 0.08}s"><h3>${String.fromCharCode(65 + i)}. ${esc(k.en)}</h3><p class="ko">${esc(k.ko)}</p><p>${esc(k.d)}</p></div>`).join("");
-  const steps = [["YO", "YESASYO의 YO"], ["YOYO", "모티프가 된 요요"], ["EGO", "가볍게 들뜬 자만"], ["ZERO", "비우고 되찾는 초심"]];
-  const chain = steps.map(([k, d], i) => `<li class="${i === 3 ? "last" : ""}"><b>${k}</b><span>Fig ${i + 1}. ${esc(d)}</span></li>`).join("");
-  const nameSec = `<section class="zr-pale"><ol class="zr-chain rv">${chain}</ol></section>`;
-  const move = `<section class="zr-split"><div class="zr-panel grey rv"><video src="${zr("motion.mp4")}" poster="${zr("poster.jpg")}" autoplay muted loop playsinline preload="auto"></video><small>Fig 5. Motion</small></div><div class="zr-panel pale rv"><img loading="lazy" decoding="async" data-lb src="${zr("poster.jpg")}" alt="${esc(p.title)} — poster"><small>Fig 6. Poster</small></div></section>`;
-  const credits = `<div class="zr-credit"><p>${esc(p.intro)}</p><ul><li>Personal Project : ZERO</li><li>Concept · Art Direction : YESASYO</li><li>Key Visual · Poster · Motion · Package</li></ul></div>
-    <div class="cs-title"><h2>ZERO</h2><p>${esc(p.year)}</p></div>
-    <div class="cs-more"><h4>More projects</h4><div class="cs-more-grid">${PROJECTS.filter((q) => q.slug !== p.slug).slice(0, 3).map((q) => `<a href="#/project/${q.slug}" style="${bg(q, "thumb")}"><span>${esc(q.title)}</span></a>`).join("")}</div></div>`;
-  return `<div class="cs zr">
-    <section class="cs-hero"><img src="${p.hero}" alt="${esc(p.title)}"></section>
-    <div class="cs-text rv"><h1><span>ZERO</span><span>Personal Project</span></h1><div class="cs-body"><p>${esc(p.statement)}</p></div></div>
-    <section class="zr-concept"><div class="zr-kws">${kw}</div><p class="zr-cap rv">ZERO는 YESASYO의 'YO'에서 출발해 요요를 모티프로 제작한 개인 프로젝트입니다.<br>요요의 가벼움, 천방지축, 자유분방함, 장난스러움을 '자만'에 빗대어,<br>이를 타파하고 초심으로 돌아가자는 의미를 담아 ZERO라 이름 지었습니다.</p></section>
-    ${nameSec}${move}
-    ${row([[zr("room-wide.jpg"), "character"]], 1)}${row([[zr("look-up.jpg"), "look up"], [zr("eyes.jpg"), "eyes"]], 2)}
-    ${row([[zr("eye-close.jpg"), "eye close-up"], [zr("pendant.jpg"), "pendant"]], 2)}${row([[zr("room-portrait.jpg"), "room"], [zr("street.jpg"), "street"]], 2)}
-    <div class="cs-stack edge zr-crop"><div class="cs-row c1">${im(zr("case.jpg"), "metal case")}</div></div>
-    <section class="zr-concept zr-items"><div class="zr-kws five">${[["Spike Yo-yo Keyring", "가시 요요 + 원석 키링"], ["Yo-yo Manual", "요요 사용법"], ["CD", "앨범 CD"], ["Photocard", "포토카드"], ["Sticker", "스티커"]].map(([en, ko], i) => `<div class="zr-kw rv" style="--d:${i * 0.06}s"><h3>${pad2(i + 1)}. ${en}</h3><p class="ko">${ko}</p></div>`).join("")}</div></section>
-    ${credits}</div>${nextHtml}`;
+function renderSlides(p, nextHtml) {
+  const rv = (i = 0) => `rv" style="--d:${(i * 0.06).toFixed(2)}s`;
+  const im = (src, alt, i = 0) => `<figure class="cs-fig ${rv(i)}"><img loading="lazy" decoding="async" data-lb src="${src}" alt="${esc(p.title + " — " + alt)}"></figure>`;
+  const paras = (arr) => arr.map((t) => `<p>${esc(t)}</p>`).join("");
+  const T = {
+    credit: (s) => `<section class="hf hf-white hf-credit"><h1 class="${rv()}">${esc(s.title)}</h1><h2 class="${rv(1)}">${esc(s.sub)}</h2>${s.groups.map(([k, v], i) => `<dl class="${rv(i + 2)}"><dt>${esc(k)}</dt><dd>${v.map(esc).join("<br>")}</dd></dl>`).join("")}</section>`,
+    note: (s) => `<section class="hf hf-${s.tone} hf-note"><div class="${rv()}"><h2>${esc(s.label)}</h2>${paras(s.text)}</div></section>`,
+    chapter: (s) => `<section class="hf hf-black hf-chapter"><h2 class="${rv()}">${esc(s.label)}</h2></section>`,
+    diagram: (s) => `<section class="hf hf-white hf-diagram"><div class="${rv()}"><h2>${esc(s.label)}</h2><p>${esc(s.text)}</p></div><ol class="${rv(1)}">${s.steps.map(([k, d], i) => `<li><b>${esc(k)}</b><span>${i + 1}&nbsp; ${esc(d)}</span></li>`).join("")}</ol></section>`,
+    words: (s) => `<section class="hf hf-black hf-words"><div class="hf-w-l">${p[s.items].map((k, i) => `<div class="${rv(i)}"><h3>${esc(k.en.toUpperCase())}</h3><p>${esc(k.ko)} — ${esc(k.d)}</p></div>`).join("")}</div><div class="hf-w-r ${rv(1)}"><small>${esc(s.label)}</small>${s.words.map(esc).join("<br>")}</div></section>`,
+    rows: (s) => `<div class="cs-stack edge${s.crop ? " zr-crop" : ""} hf-rows"><div class="cs-row c${s.cols} g0">${s.imgs.map(([src, alt], i) => im(src, alt, i)).join("")}</div></div>`,
+    pair: (s) => `<section class="zr-split"><div class="zr-panel grey ${rv()}"><video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video><small>${esc(s.cap[0])}</small></div><div class="zr-panel pale ${rv(1)}"><img loading="lazy" decoding="async" data-lb src="${s.poster}" alt="${esc(p.title)} — poster"><small>${esc(s.cap[1])}</small></div></section>`,
+    motion: (s) => `<section class="hf hf-black hf-motion"><video class="${rv()}" src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline preload="auto"></video></section>`,
+    list: (s) => `<section class="hf hf-white hf-list"><h2 class="${rv()}">${esc(s.label)}</h2><div>${s.items.map(([en, ko], i) => `<div class="${rv(i)}"><b>${pad2(i + 1)}. ${esc(en)}</b><span>${esc(ko)}</span></div>`).join("")}</div></section>`,
+    end: (s) => `<section class="hf hf-black hf-end"><div class="hf-end-mark">${esc(p.title)}</div><div class="hf-end-body"><h2>${esc(s.title)}</h2>${s.groups.map(([k, v]) => `<dl><dt>${esc(k)}</dt><dd>${esc(v)}</dd></dl>`).join("")}</div><div class="hf-end-foot"><span>Designed by YESASYO · ${esc(p.year)}</span><span>Copyright © 2026 YESASYO. All rights reserved.</span></div></section>`,
+  };
+  const more = `<div class="cs-more"><h4>More projects</h4><div class="cs-more-grid">${PROJECTS.filter((q) => q.slug !== p.slug).slice(0, 3).map((q) => `<a href="#/project/${q.slug}" style="${bg(q, "thumb")}"><span>${esc(q.title)}</span></a>`).join("")}</div></div>`;
+  return `<div class="cs zr"><section class="cs-hero"><img src="${p.hero}" alt="${esc(p.title)}"></section>${p.slides.map((s) => T[s.t](s)).join("")}${more}</div>${nextHtml}`;
 }
 function renderProject(slug) {
   const idx = PROJECTS.findIndex((proj) => proj.slug === slug);
@@ -990,7 +1033,7 @@ function renderProject(slug) {
   const sections = (p.sections || []).map((s, i) => LAYOUTS[s.layout](s, i, p)).join("");
   const nextHtml = `<a href="#/project/${next.slug}" class="next"><small>Next project</small><strong>${esc(next.title)}</strong><i>→</i></a>
     <div class="project-foot"><a href="#/archive">← Archive</a><a href="#/">All projects</a></div>`;
-  el.innerHTML = p.zeroStudy ? renderZero(p, nextHtml) : p.caseStudy ? renderCase(p, nextHtml) : hero + band + ov + scope + sections + nextHtml;
+  el.innerHTML = p.slides ? renderSlides(p, nextHtml) : p.caseStudy ? renderCase(p, nextHtml) : hero + band + ov + scope + sections + nextHtml;
   return p;
 }
 
